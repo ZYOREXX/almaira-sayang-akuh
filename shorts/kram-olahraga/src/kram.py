@@ -1,226 +1,248 @@
-"""Episode 2: kram saat olahraga, versi bersih.
-Pixel art datar (216x384, diperbesar 5x) di latar polos, teks Inter tajam di 1080x1920, satu gagasan per layar."""
-import os, sys, math
-import numpy as np
+"""Episode 2: kram saat olahraga. Satu alur: lapangan -> ke dalam betis -> saraf -> kembali.
+Format mengikuti genre sains pixel art: hampir tanpa teks, penanda waktu, label tipis."""
+import os, math
 from functools import lru_cache
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy.ndimage import binary_dilation
+from art import clamp, prog, ease, lerp, stroke, disk
+import inside as I, outside as O
+
 SRC=os.path.dirname(os.path.abspath(__file__))
 EP1=os.path.join(SRC,'..','..','pegal-leg-day','src')
-sys.path.append(EP1)
-import actors
-from px import caps, ball, line, rect, ik, clamp, prog, ease, eout, lerp, L2, ramp
-from actors import fit
+NW,NH,K=360,640,3
+W,H=NW*K,NH*K
+TOTAL=40.0
+CREAM=(250,246,232); DARK=(12,16,20)
 
-# ---------------------------------------------------------------- palette: paper, ink, one accent (red), one calm (blue)
-PAPER=(244,240,231); INK=(38,40,46); GREY=(128,123,114); LINE=(216,210,198)
-RED=(196,72,54); RED_D=(152,50,38); ROSE=(205,140,122)
-BLUE=(88,116,138); WATER=(148,182,200); GLASS=(236,238,236); WHITE=(253,251,247)
-def flat(dark,mid): return np.array([dark,dark,mid,mid],np.uint8)
-# recolour the episode 1 character rig to the calm palette
-actors.SKIN=flat((192,130,96),(226,166,124))
-actors.NAVY=flat((48,50,58),(64,67,77))
-actors.WHITE=flat((208,203,193),(250,248,242))
-actors.SHOE=actors.WHITE
-actors.RED=flat((64,86,104),(88,116,138))          # headband and shoe stripe
-SHIRT=flat((70,93,112),(88,116,138))
-RED_R=flat(RED_D,RED); WHITE_R=actors.WHITE
+# ================================================================ state over time
+def keys(t,table):
+    if t<=table[0][0]: return table[0][1]
+    for (a,va),(b,vb) in zip(table,table[1:]):
+        if t<b: return lerp(va,vb,ease(prog(t,a,b)))
+    return table[-1][1]
+CAM=[(0,62),(11.4,62),(12.9,528),(19.9,528),(21.3,62),(35,62)]
+ZOOM=[(11.6,1.),(13.1,1.6),(19.6,1.6),(20.9,1.),(25.4,1.),(26.5,1.9),(28.8,1.9),(29.8,1.)]
+def view(t):
+    """crop of the art layer: (x0, y0, scale)"""
+    z=keys(t,ZOOM)
+    if z<=1.001: return 0.,0.,1.
+    cx,cy=(196,I.CY-528+8) if t<23 else (180,359-62-I.MT+I.muscle_edges(contraction(t),t)[0,180])
+    w,h=NW/z,NH/z
+    return clamp(cx-w/2,0,NW-w),clamp(cy-h*.47,0,NH-h),z
+def to_screen(t,p):
+    x0,y0,z=view(t); return ((p[0]-x0)*z,(p[1]-y0)*z)
+def back(x): return 1+2.2*(x-1)**3+1.2*(x-1)**2
+def contraction(t):
+    k=np.zeros(I.NF)
+    for i in range(I.NF):
+        d=abs(i-3)
+        if t<6.1: k[i]=1
+        elif t<7.6: k[i]=1-ease(prog(t,6.15+.07*d,7.15+.07*d))
+        elif t<30.4: k[i]=clamp(back(prog(t,21.3+.42*d,22.3+.42*d)),0,1.12) if t>21.3+.42*d else 0.
+        else: k[i]=1-ease(prog(t,30.8+.6*(3-d),32.2+.6*(3-d)))
+    return k
 
-AW,AH,K=216,384,5
-W,H=AW*K,AH*K
-YY,XX=np.mgrid[0:AH,0:AW]
-G=268                                              # ground line (art px)
+def gas_rate(t): return keys(t,[(7.6,.9),(15.8,.9),(19.6,4.8),(30.4,4.8),(33.0,.8)])
+def rem_rate(t): return keys(t,[(7.6,.9),(15.8,.9),(19.6,.18),(29.8,.18),(30.8,4.0),(34.0,1.4)])
+def fire_rate(t): return keys(t,[(7.6,.8),(16.0,.8),(20.4,5.5),(30.6,5.5),(33.6,.7)])
+def emissions(rate,t0=7.6,t1=36.):
+    out=[]; ph=.75; t=t0
+    while t<t1:
+        ph+=rate(t)/60
+        if ph>=1: ph-=1; out.append(t)
+        t+=1/60
+    return np.array(out)
+TRAVEL={'gas':1.15,'rem':1.25,'motor':.95,'inh':.3}
+E_GAS=emissions(gas_rate); E_REM=emissions(rem_rate); E_FIRE=emissions(fire_rate,8.6)
+def alive(em,t,travel): return [(t-e)/travel for e in em[(em<=t)&(em>t-travel)]]
+def since(em,t):
+    i=np.searchsorted(em,t)-1
+    return t-em[i] if i>=0 else 9.
 
-# ================================================================ art helpers
-def canvas(): a=np.empty((AH,AW,3),np.uint8); a[:]=PAPER; return a
-def mask(draw):
-    I=Image.new('1',(AW,AH)); draw(ImageDraw.Draw(I)); return np.array(I)
-def shape(a,m,fill,ol=INK,ow=1):
-    if ol is not None: a[binary_dilation(m,iterations=ow)&~m]=ol
-    a[m]=fill
-def tint(a,m,c,al):
-    if al>0: a[m]=(a[m]*(1-al)+np.array(c)*al).astype(np.uint8)
-def floor(a,x,w=62):
-    rect(a,28,G+11,AW-28,G+12,LINE)
-    tint(a,((XX-x)/w)**2+((YY-G-11)/4)**2<1,(190,182,168),.55)
-def glow(a,p,t,al=1.):
-    """soft, slow red pulse on the cramping calf"""
-    if al<=0: return
-    s=.5+.5*math.sin(t*5)
-    d=np.hypot(XX-p[0],YY-p[1])
-    tint(a,d<13+2*s,RED,al*(.16+.10*s)); tint(a,d<7,RED,al*(.55+.2*s))
-def bottle(a,cx,cy,h,fill=.6,t=0.):
-    w=h*.42; top=cy-h/2; bot=cy+h/2; sh=top+h*.30
-    body=mask(lambda d:(d.rounded_rectangle([cx-w/2,sh,cx+w/2,bot],radius=w*.22,fill=1),
-                        d.polygon([(cx-w*.2,top+h*.13),(cx+w*.2,top+h*.13),(cx+w/2,sh+w*.2),(cx-w/2,sh+w*.2)],fill=1)))
-    shape(a,body,GLASS)
-    lvl=bot-(bot-sh)*fill+np.sin(XX*.28+t*3)*.9
-    a[body&(YY>=lvl)]=WATER
-    rect(a,cx-w/2+3,sh+4,cx-w/2+5,bot-6,WHITE)
-    shape(a,mask(lambda d:d.rounded_rectangle([cx-w*.24,top,cx+w*.24,top+h*.13],radius=2,fill=1)),BLUE)
-def muscle(a,cx,cy,L,th,knot=0.,t=0.):
-    half=L/2*(1-.2*knot); u=np.linspace(-1,1,61)
-    b=np.cos(u*math.pi/2)**.75
-    bulge=1+.55*knot*np.exp(-(u*2.1)**2)
-    wob=knot*1.6*np.sin(u*13+t*14)*b
-    top=[(cx+u_*half,cy-th*b_*g+w) for u_,b_,g,w in zip(u,b,bulge,wob)]
-    bot=[(cx+u_*half,cy+th*b_*g+w) for u_,b_,g,w in zip(u,b,bulge,wob)]
-    for s in (-1,1): caps(a,[((cx+s*L*.66,cy),(cx+s*(half-3),cy),2.6,3.6)],WHITE_R,ol=INK)
-    col=tuple(int(lerp(p,q,knot)) for p,q in zip(ROSE,RED))
-    m=mask(lambda d:d.polygon(top+bot[::-1],fill=1))
-    shape(a,m,col)
-    dark=tuple(int(c*.78) for c in col)
-    for k in (-.52,0,.52):
-        pts=[(cx+u_*half,cy+k*th*b_*g+w) for u_,b_,g,w in zip(u,b,bulge,wob) if abs(u_)<.86]
-        for p,q in zip(pts,pts[1:]): line(a,p,q,dark)
-def football(a,x,y,rot=0.):
-    ball(a,x,y,8,WHITE_R,ol=INK)
-    ball(a,x+math.cos(rot)*1.5,y+math.sin(rot)*1.5,2.6,flat(INK,INK),ol=None)
-    for i in range(3):
-        g=rot+i*2.094; ball(a,x+math.cos(g)*6,y+math.sin(g)*6,1.6,flat(INK,INK),ol=None)
-def stroke(a,x0,y0,x1,y1,p,w=3.2):
-    if p>0: caps(a,[((x0,y0),(lerp(x0,x1,p),lerp(y0,y1,p)),w,w)],RED_R,ol=PAPER)
-
-# ---------------------------------------------------------------- poses
-def runner(a,x,t,fc='smug'):
-    ph=t*9; g=G
-    feet=[(x+math.cos(ph+k)*26,g-max(0,-math.sin(ph+k))*22) for k in (math.pi,0)]
-    hip=fit((x,g-62+abs(math.sin(ph))*3),feet); sw=math.cos(ph)*18
-    return actors.hero(a,hip,.24,feet,[(hip[0]+10+sw,hip[1]-16),(hip[0]+10-sw,hip[1]-16)],fc,t,1,1.,shirt=SHIRT)
-def sitting(a,x,t,d=1.,fc='pain'):
-    """drops to the floor (d 0..1) and holds the calf"""
-    g=G
-    hip=(x,lerp(g-60,g-6,d))
-    far=(lerp(x+10,x+50,d),g+1); near=(lerp(x-6,x+52,d),lerp(g-4,g-22,d))
-    kn,an=ik((hip[0]+3,hip[1]),near,34,33,-1); calf=L2(kn,an,.42)
-    hands=[L2((hip[0]+12,hip[1]-20),(calf[0]-3,calf[1]),d),L2((hip[0]+34,hip[1]-20),(calf[0]+2,calf[1]+3),d)]
-    actors.hero(a,hip,.2*d,[far,near],hands,fc,t,1,1.,shirt=SHIRT)
-    return calf
-def stretching(a,x,t,pull,fc):
-    g=G; hip=(x,g-9); lean=.34+.14*pull
-    sh=(hip[0]+math.sin(lean)*40,hip[1]-math.cos(lean)*40); hand=(sh[0]+31,sh[1]+27)
-    r=actors.hero(a,hip,lean,[(x+62,g+1),(x+66,g-2)],[(hand[0]-3,hand[1]),hand],fc,t,1,1.,shirt=SHIRT,frot=(-.5*pull,-.5*pull))
-    return L2(r['k'][1],(x+66,g-2),.45)
-def standing(a,x,t,fc='smug'):
-    g=G; feet=[(x-7,g),(x+9,g)]; hip=fit((x,g-67),feet,66.8)
-    actors.hero(a,hip,.02,feet,[(hip[0]-3,hip[1]+7),(hip[0]+7,hip[1]+8)],fc,t,1,1.,shirt=SHIRT)
-
-# ================================================================ text (full resolution)
-FONTS={'head':'InterDisplay-SemiBold','strong':'InterDisplay-Bold','body':'Inter-Medium','small':'Inter-Regular'}
-@lru_cache(None)
-def F(n,s): return ImageFont.truetype(f'/usr/share/fonts/opentype/inter/{FONTS[n]}.otf',s)
-def T(tx,s,y,t,t0,t1=99.,size=76,f='head',col=INK,x=W//2,anchor='mm'):
-    if t<t0 or t>=t1: return
-    al=min(prog(t,t0,t0+.3) if t0>0 else 1.,1-prog(t,t1-.2,t1))
-    dy=(1-eout(prog(t,t0,t0+.4)))*16 if t0>0 else 0
-    tx.append((s,x,y+dy,F(f,size),col,al,anchor))
-def source(tx,s,t,t0=.6): T(tx,s,1500,t,t0,size=32,f='small',col=GREY)
-
-# ================================================================ scenes: f(t, art, texts)
-def S_hook(t,a,tx):
-    C=1.6
-    T(tx,'Lagi asyik main,',420,t,0); T(tx,'betis tiba-tiba kram.',516,t,C+.1,col=RED)
-    if t<C:
-        x=lerp(34,92,t/C); floor(a,x+6,40); runner(a,x,t); football(a,x+52,G+2,x*.22)
+def inside_frame(t,cy=None):
+    cy=keys(t,CAM) if cy is None else cy
+    k=contraction(t); B=I.muscle_edges(k,t); warp=I.Warp(B)
+    img=I.render(k,t,cy,B)
+    I.capillaries(img,B,cy,t); I.nuclei(img,B,cy,k)
+    I.blood(img,warp,cy,t)
+    I.nerves(img,warp,cy)
+    rewinding=6.0<=t<7.6
+    if rewinding or t<6.0:
+        d=-1 if rewinding else 1
+        for name,col,n,sp in (('motor',I.MOTOR_C[0],6,1.5),('gas',I.GAS_C[0],5,1.1),('b1',I.MOTOR_C[0],1,2),('b2',I.MOTOR_C[0],1,2),('b4',I.MOTOR_C[0],1,2)):
+            I.pulses(img,warp,cy,name,[(d*t*sp+i/n)%1 for i in range(n)],col)
     else:
-        q=t-C; d=eout(prog(q,0,.35)); x=lerp(92,76,d)
-        floor(a,x+30); football(a,lerp(144,178,eout(prog(q,0,1.8))),G+2,3+eout(prog(q,0,1.8))*5)
-        calf=sitting(a,x,t,d,'shock' if q<.9 else 'pain')
-        glow(a,(calf[0]+2,calf[1]+4),t,prog(q,.1,.5))
-def S_bottle(t,a,tx):
-    C=1.6
-    T(tx,'Kurang minum?',468,t,.1,C); T(tx,'Bukan cuma itu.',468,t,C)
-    bottle(a,108,206,118,.55,t)
-    stroke(a,66,164,150,248,eout(prog(t,C-.15,C+.25)))
-def S_ironman(t,a,tx):
-    T(tx,'210 atlet Ironman diteliti.',420,t,.1,size=68)
-    T(tx,'Cairan dan elektrolitnya mirip.',516,t,2.2,size=52,f='body',col=RED)
-    for i,(x,name) in enumerate(((68,'Kram'),(148,'Tidak kram'))):
-        t0=.5+i*.35
-        if t<t0: continue
-        dy=(1-eout(prog(t,t0,t0+.4)))*6
-        bottle(a,x,206+dy,86,.6,t+i*2)
-        T(tx,name,1310,t,t0,size=44,f='body',x=x*K)
-    if t>1.6:
-        p=eout(prog(t,1.6,2.2)); y=214
-        for x in range(40,int(lerp(40,178,p)),6): rect(a,x,y,x+3,y+1,INK)
-    source(tx,'Schwellnus dkk., 2011',t)
-def icon_watch(a,x,y,t):
-    shape(a,mask(lambda d:d.ellipse([x-19,y-19,x+19,y+19],fill=1)),WHITE)
-    rect(a,x-4,y-27,x+4,y-21,INK); rect(a,x-1,y-21,x+2,y-19,INK)
-    g=-math.pi/2+t*4.5; line(a,(x,y),(x+math.cos(g)*13,y+math.sin(g)*13),RED,2); line(a,(x,y),(x+8,y),INK,2)
-def icon_again(a,x,y):
-    shape(a,mask(lambda d:d.ellipse([x-19,y-19,x+19,y+19],fill=1)),WHITE)
-    a[mask(lambda d:d.arc([x-11,y-11,x+11,y+11],start=-60,end=220,fill=1,width=3))]=RED
-    a[mask(lambda d:d.polygon([(x-14,y-4),(x-3,y-8),(x-7,y-16)],fill=1))]=RED
-def S_diff(t,a,tx):
-    T(tx,'Lalu apa bedanya?',420,t,.1)
-    if t>.5:
-        icon_watch(a,44,176,t); T(tx,'Lomba lebih ngebut',880,t,.6,size=54,f='body',x=350,anchor='lm')
-    if t>1.6:
-        icon_again(a,44,236); T(tx,'Pernah kram',1150,t,1.7,size=54,f='body',x=350,anchor='lm')
-        T(tx,'sebelumnya',1218,t,1.7,size=54,f='body',x=350,anchor='lm')
-    source(tx,'Schwellnus dkk., 2011',t)
-def S_nerve(t,a,tx):
-    A,B=2.6,5.8
-    T(tx,'Otot dijaga dua sensor.',468,t,.1,A,size=68)
-    T(tx,'Saat lelah, gas naik',420,t,A,B,size=68); T(tx,'dan rem melemah.',508,t,A+.25,B,size=68)
-    T(tx,'Otot terus menegang.',468,t,B,col=RED)
-    k=ease(prog(t,A+.2,B-.6)); pulse=.04*math.sin(t*5)*(1-k)
-    for y,name,sub,val,col in ((160,'Gas','spindel otot',lerp(.45,.94,k)+pulse,RED),(188,'Rem','organ Golgi',lerp(.45,.09,k)-pulse,BLUE)):
-        m=mask(lambda d:d.rounded_rectangle([78,y-4,186,y+4],radius=4,fill=1)); a[m]=LINE
-        a[mask(lambda d:d.rounded_rectangle([78,y-4,78+max(8,108*val),y+4],radius=4,fill=1))]=col
-        T(tx,name,y*K-14,t,.4,size=46,f='strong',col=col,x=110,anchor='lm')
-        T(tx,sub,y*K+34,t,.4,size=32,f='small',col=GREY,x=110,anchor='lm')
-    knot=ease(prog(t,B-.5,B+.2))
-    muscle(a,108,246,124,21,knot,t)
-    T(tx,'Teori yang banyak dipakai, belum final',1446,t,B+.6,size=32,f='small',col=GREY)
-    source(tx,'Schwellnus dkk., 1997',t)
-def S_stretch(t,a,tx):
-    T(tx,'Berhenti. Regangkan pelan',420,t,.1,size=68); T(tx,'sampai kramnya reda.',508,t,1.6,size=68)
-    pull=ease(prog(t,.3,1.5)); relax=ease(prog(t,1.8,4.0))
-    floor(a,98,66)
-    calf=stretching(a,62,t,pull,'pain' if t<1.5 else 'strain' if t<3.6 else 'smug')
-    glow(a,calf,t,1-relax)
-    source(tx,'Miller dkk., 2022',t)
-def S_water(t,a,tx):
-    T(tx,'Minum tetap penting.',420,t,.1,size=68)
-    T(tx,'Secukupnya, jangan berlebihan.',516,t,1.1,size=52,f='body',col=BLUE)
-    bottle(a,108,214,104,lerp(.15,.62,ease(prog(t,.2,1.8))),t)
-    source(tx,'Lau dkk., 2021  |  Hew-Butler dkk., 2017',t)
-def S_doctor(t,a,tx):
-    T(tx,'Kram disertai pusing,',420,t,.1,size=68); T(tx,'bingung, atau urine gelap?',508,t,.3,size=68)
-    r=34*eout(prog(t,.4,.9))
-    if r>4:
-        a[mask(lambda d:d.ellipse([108-r,206-r,108+r,206+r],fill=1))]=RED
-        u=r*.11; rect(a,108-u,206-r*.56,108+u,206+r*.16,WHITE); rect(a,108-u,206+r*.34,108+u,206+r*.56,WHITE)
-    T(tx,'Segera ke dokter.',1330,t,1.6,size=84,f='strong',col=RED)
-    source(tx,'Miller dkk., 2022',t)
-def S_end(t,a,tx):
-    T(tx,'Simpan dulu,',420,t,.1); T(tx,'buat sebelum main.',516,t,.35)
-    floor(a,110,34); standing(a,108,t); football(a,148,G+2,.6)
+        I.pulses(img,warp,cy,'gas',alive(E_GAS,t,TRAVEL['gas']),I.GAS_C[0])
+        I.pulses(img,warp,cy,'rem',alive(E_REM,t,TRAVEL['rem']),I.REM_C[0])
+        I.pulses(img,warp,cy,'inh',alive(E_REM+TRAVEL['rem'],t,TRAVEL['inh']),I.REM_C[0])
+        I.pulses(img,warp,cy,'motor',alive(E_FIRE,t,TRAVEL['motor']),I.MOTOR_C[0])
+        for b in ('b1','b2','b3','b4'):
+            I.pulses(img,warp,cy,b,alive(E_FIRE+TRAVEL['motor'],t,.28),I.MOTOR_C[0])
+    fire=max(0,1-since(E_FIRE,t)/.14) if t>8.6 else 0
+    g_in=max(0,1-since(E_GAS+TRAVEL['gas'],t)/.2)
+    r_in=max(0,1-since(E_REM+TRAVEL['rem']+TRAVEL['inh'],t)/.2)
+    I.neuron(img,warp,cy,fire,g_in,r_in)
+    gas_glow=.9 if t<6 else max(0,1-since(E_GAS,t)/.3)*clamp(gas_rate(t)/2.5+.25)
+    rem_glow=max(0,1-since(E_REM,t)/.3) if t<30.3 else clamp(prog(t,30.3,30.8)*(1-prog(t,33.8,34.8))*(.75+.25*math.sin(t*9)))
+    I.spindle(img,warp,cy,gas_glow if t>=7.6 or t<6 else 0)
+    I.tendon_organ(img,warp,cy,rem_glow)
+    stretch=prog(t,30.0,30.5)*(1-prog(t,33.6,34.1))
+    if stretch>0:                                                     # pull arrows at both tendons
+        y=warp.p(180,I.MID,cy)[1]-52; off=4*math.sin(t*6)
+        for sx,x in ((-1,30-off),(1,330+off)):
+            pts=np.array([(x-sx*u,y) for u in np.arange(0,18,.5)]+[(x-sx*u,y-u) for u in np.arange(0,8,.5)]+[(x-sx*u,y+u) for u in np.arange(0,8,.5)])
+            stroke(img,pts,1,CREAM,DARK)
+    return img
 
-CUTS=[(S_hook,4.2),(S_bottle,3.8),(S_ironman,5.6),(S_diff,4.2),(S_nerve,9.0),(S_stretch,5.2),(S_water,3.6),(S_doctor,4.6),(S_end,3.3)]
-TOTAL=sum(d for _,d in CUTS)
+# ---------------------------------------------------------------- outside timeline
+def jog_phase(t): return (1.45*t)%1
+SPEED=150
+def outside_frame(t):
+    if t<6:                                                            # jog, then the calf seizes
+        if t<1.6: return O.scene(SPEED*t,O.jog_args(jog_phase(t)),dust=(t*1.45*2)%1)
+        q=prog(t,1.6,1.95)
+        pose=O.blend(O.jog_args(jog_phase(1.6)),O.CRAMP_POSE,ease(q))
+        pose['knot']=clamp(back(prog(t,1.62,2.05)),0,1.15)
+        sh=(math.sin(t*47)*1.3*q,math.sin(t*61)*1.0*q)
+        return O.scene(SPEED*(1.6+.12*(1-(1-q)**2)),pose,shake=sh,sweat=q,t=t)
+    off=-SPEED*(TOTAL-max(t,38.4))                                     # back outside: stretch, then run again
+    if t<38.4: return O.scene(off,O.STRETCH_POSE,t=t)                  # offset reaches 0 at the end, so it loops
+    q=prog(t,38.4,39.1)
+    o=off
+    pose=O.blend(O.STRETCH_POSE,O.jog_args((1.45*(t-TOTAL))%1),ease(q))
+    return O.scene(o,pose,dust=(t*1.45*2)%1 if q>.6 else None)
 
-# ================================================================ compose
+def zoomed(img,s,c):
+    w,h=NW/s,NH/s
+    x=clamp(c[0]-w/2,0,NW-w); y=clamp(c[1]-h/2,0,NH-h)
+    return np.array(Image.fromarray(img).resize((NW,NH),Image.NEAREST,box=(x,y,x+w,y+h)))
+_RAD=np.hypot(*np.mgrid[-NH/2:NH/2,-NW/2:NW/2])
+def mixim(a,b,k):
+    """round iris that opens from the centre, with a thin ring"""
+    if k<=0: return a
+    if k>=1: return b
+    r=ease(k)*(math.hypot(NH/2,NW/2)+4)
+    out=np.where((_RAD<r)[...,None],b,a)
+    out[(_RAD>=r)&(_RAD<r+4)]=CREAM; out[(_RAD>=r+4)&(_RAD<r+6)]=DARK
+    return out
+
+def native(t):
+    """art layer only; returns (pixels, scene kind)"""
+    if t<3.3 or t>=35.6:
+        img,calf=outside_frame(t)
+        if 2.55<=t<3.3:
+            O.brackets(img,calf,lerp(60,34,ease(prog(t,2.55,2.9))))
+        return img,'out'
+    if t<4.3:                                                          # dive into the calf
+        e=ease(prog(t,3.3,4.3))
+        a,calf=outside_frame(t); O.brackets(a,calf,34)
+        s=math.exp(math.log(7)*e)
+        a=zoomed(a,s,(lerp(180,calf[0],min(1,e*1.6)),lerp(320,calf[1],min(1,e*1.6))))
+        b=zoomed(inside_frame(t),lerp(2.2,1.0,e),(180,I.MID-62))
+        return mixim(a,b,prog(e,.5,.92)),'dive'
+    if t<34.6:
+        img=inside_frame(t); x0,y0,z=view(t)
+        if z>1.001: img=zoomed(img,z,(x0+NW/z/2,y0+NH/z/2))
+        return img,'in'
+    e=ease(prog(t,34.6,35.6))                                          # surface again
+    a=zoomed(inside_frame(t),lerp(1.0,2.6,e),(180,I.MID-62))
+    b,calf=outside_frame(t)
+    b=zoomed(b,math.exp(math.log(6)*(1-e)),(lerp(180,calf[0],min(1,(1-e)*1.6)),lerp(320,calf[1],min(1,(1-e)*1.6))))
+    return mixim(a,b,prog(e,.15,.6)),'dive'
+
+# ================================================================ text: tiny labels, time marker, watermark
 @lru_cache(None)
-def logo(s): L=Image.open(os.path.join(EP1,'logo.png')).convert('RGBA'); return L.resize((round(L.width*s),round(L.height*s)),Image.LANCZOS)
-def write(img,tx):
-    if not tx: return img
-    base=img.convert('RGBA'); ov=Image.new('RGBA',base.size,(0,0,0,0)); d=ImageDraw.Draw(ov)
-    for s,x,y,f,col,al,anchor in tx: d.text((x,y),s,font=f,fill=col+(int(255*al),),anchor=anchor)
-    return Image.alpha_composite(base,ov).convert('RGB')
-def header(img):
-    L=logo(1.0); img.paste(L,(68,260),L)
-    ImageDraw.Draw(img).text((204,260+L.height//2),'@pedagogy.fit',font=F('body',36),fill=(92,88,82),anchor='lm')
-def frame(t_all):
-    a0=0
-    for i,(f,d) in enumerate(CUTS):
-        if t_all<a0+d or i==len(CUTS)-1:
-            t=min(t_all-a0,d); a=canvas(); tx=[]; f(t,a,tx)
-            img=write(Image.fromarray(a).resize((W,H),Image.NEAREST),tx)
-            al=min(prog(t,0,.25) if i else 1.,1-prog(t,d-.2,d) if i<len(CUTS)-1 else 1.)
-            if al<1: img=Image.blend(Image.new('RGB',(W,H),PAPER),img,al)
-            header(img); return img
-        a0+=d
+def font(s): return ImageFont.truetype(os.path.join(EP1,'ps2p.ttf'),s)
+def shadowed(d,xy,s,f,al,anchor='la',col=CREAM):
+    x,y=xy
+    for dx,dy in ((3,3),(-3,0),(3,0),(0,-3),(0,3)): d.text((x+dx,y+dy),s,font=f,fill=DARK+(int(al*(230 if dx==3 and dy==3 else 170)),),anchor=anchor)
+    d.text((x,y),s,font=f,fill=col+(int(al*255),),anchor=anchor)
+def label(d,t,t0,t1,lines,x,y,target=None,size=24,col=CREAM,plate=False):
+    """(x,y) centre of the first line, in art pixels; target is where the leader line ends"""
+    if not t0<=t<t1: return
+    al=1-prog(t,t1-.2,t1); n=int((t-t0)*34)+1
+    f=font(size); lh=int(size*1.55)
+    X,Y=x*K,y*K
+    wmax=max(f.getlength(s) for s in lines)
+    X=clamp(X,48+wmax/2,(1032 if Y+lh*len(lines)<960 else 924)-wmax/2)
+    if target is not None:
+        tx,ty=target[0]*K,target[1]*K
+        sy=Y+lh*len(lines)-size*.3 if ty>Y else Y-size*.9
+        sx=clamp(tx,X-wmax/2+12,X+wmax/2-12)
+        g=prog(t,t0,t0+.25)
+        ex,ey=lerp(sx,tx,g),lerp(sy,ty,g)
+        d.line([(sx+3,sy+3),(ex+3,ey+3)],fill=DARK+(int(al*200),),width=3)
+        d.line([(sx,sy),(ex,ey)],fill=col+(int(al*255),),width=3)
+        if g>=1: d.rectangle([tx-7,ty-7,tx+7,ty+7],fill=col+(int(al*255),),outline=DARK+(int(al*255),),width=3)
+    if plate:
+        d.rectangle([X-wmax/2-15,Y-size*.5-12,X+wmax/2+15,Y+lh*(len(lines)-1)+size*.5+12],fill=DARK+(int(al*225),))
+    for i,s in enumerate(lines):
+        m=max(0,min(len(s),n)); n-=len(s)
+        if m: shadowed(d,(X-f.getlength(s)/2,Y+i*lh),s[:m],f,al,anchor='lm',col=col)
+def marker(d,t,t0,t1,kind,s):
+    if not t0<=t<t1: return
+    x,y=60,286
+    tri=lambda x,dirn: d.polygon([(x,y-13),(x+20*dirn,y),(x,y+13)],fill=CREAM+(255,),outline=DARK+(255,))
+    if kind=='play': tri(x,1); tx=x+38
+    elif kind=='fast': tri(x,1); tri(x+20,1); tx=x+58
+    else: tri(x+20,-1); tri(x+40,-1); tx=x+58
+    shadowed(d,(tx,y+1),s,font(24),1.,anchor='lm')
+
+def overlay(t,d):
+    cy=keys(t,CAM); warp=I.Warp(I.muscle_edges(contraction(t),t))
+    def at(x,y): return to_screen(t,warp.p(x,y,cy))
+    GAS_T,REM_T=(255,184,122),(134,234,222)
+    label(d,t,1.85,3.25,['KRAM!'],72,226,(150,296),size=32)
+    label(d,t,4.5,5.95,['OTOT BETIS'],180,126,at(180,414))
+    marker(d,t,6.0,7.6,'rew','MUNDUR')
+    marker(d,t,7.6,15.8,'play','SAAT SEGAR')
+    marker(d,t,15.8,21.2,'fast','MAKIN LELAH')
+    marker(d,t,30.0,34.6,'play','PELAN')
+    # the two sensors
+    label(d,t,8.2,11.5,['SPINDEL OTOT','= GAS'],98,122,at(100,494),col=GAS_T)
+    label(d,t,9.6,11.5,['ORGAN GOLGI','= REM'],258,138,at(322,484),col=REM_T)
+    # spinal cord
+    label(d,t,13.2,15.7,['SUMSUM TULANG','BELAKANG'],180,112,at(100,I.CY-70),plate=True)
+    label(d,t,14.1,15.7,['SARAF PENGGERAK'],238,456,at(I.SOMA[0],I.SOMA[1]+14),plate=True)
+    label(d,t,13.6,19.8,['(TEORI NEUROMUSKULAR)'],180,486,None,size=16,plate=True)
+    label(d,t,16.6,19.8,['GAS NAIK'],82,132,at(150,I.CY-48),col=GAS_T,plate=True)
+    label(d,t,17.8,19.8,['REM MELEMAH'],106,458,at(I.INTER[0],I.INTER[1]+8),col=REM_T,plate=True)
+    label(d,t,23.2,25.3,['KRAM'],180,118,at(180,414),size=32)
+    # blood vessel: fluids and salt are still flowing
+    if 26.6<=t<28.9:
+        for name,cells,aim,x,col in (('AIR',I.WATER,140,92,(166,224,252)),('GARAM',I.SALT,232,268,CREAM)):
+            x0,y0,v=min(cells,key=lambda c: abs(I.flow(c[0],c[2],27.7)-aim))
+            label(d,t,26.6,28.9,[name],x,150,at(I.flow(x0,v,t),y0),col=col,plate=True)
+    label(d,t,26.3,28.9,['CAIRAN CUKUP PUN','TETAP BISA KRAM'],180,450,None,size=32,plate=True)
+    label(d,t,30.3,32.4,['REGANGKAN'],180,126,None,size=32)
+    label(d,t,32.6,34.5,['REM AKTIF LAGI'],232,132,at(322,484),col=REM_T)
+    label(d,t,35.7,38.6,['KRAM DISERTAI PUSING','ATAU URINE GELAP?','KE DOKTER.'],180,112,None,size=32,plate=True)
+    if 35.9<=t<38.6:
+        al=prog(t,35.9,36.3)*(1-prog(t,38.4,38.6))
+        d.rectangle([W//2-262,500,W//2+262,566],fill=DARK+(int(al*200),))
+        for i,l in enumerate(('SUMBER: SCHWELLNUS 1997 & 2011,','MILLER DKK. 2022')):
+            shadowed(d,(W//2,520+i*28),l,font(16),al,anchor='mm')
+
+@lru_cache(None)
+def mark():
+    L=Image.open(os.path.join(EP1,'logo.png')).convert('RGBA')
+    a=L.split()[3]
+    ink=Image.new('RGBA',L.size,CREAM+(0,)); ink.putalpha(a)
+    sh=Image.new('RGBA',(L.width+6,L.height+6),(0,0,0,0))
+    dk=Image.new('RGBA',L.size,DARK+(0,)); dk.putalpha(a.point(lambda v:int(v*.75)))
+    for off in ((6,6),(0,3),(3,0),(6,3),(3,6)): sh.alpha_composite(dk,off)
+    sh.alpha_composite(ink,(3,3)); return sh
+def watermark(ov,d):
+    m=mark(); ov.alpha_composite(m,(52,1470))
+    shadowed(d,(52+m.width+14,1470+m.height*.62),'@pedagogy.fit',font(24),.95,anchor='lm')
+
+def frame(t):
+    img,kind=native(t)
+    if 6.0<=t<7.6:                                                     # tape rewind tear
+        rng=np.random.RandomState(int(t*30))
+        for _ in range(7):
+            y=rng.randint(0,NH-10); h=rng.randint(1,6); img[y:y+h]=np.roll(img[y:y+h],rng.randint(-9,10),axis=1)
+    big=Image.fromarray(img).resize((W,H),Image.NEAREST).convert('RGBA')
+    ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
+    overlay(t,d); watermark(ov,d)
+    return Image.alpha_composite(big,ov).convert('RGB')
