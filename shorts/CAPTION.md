@@ -113,3 +113,17 @@ Pernah ada 13 orang yang disuruh sit-up sampai 5.004 kali dalam 27 hari. Lingkar
 Rekor sit-up kamu berapa kali?
 
 #situp #sixpack #lemakperut #edukasiolahraga #pedagogyfit
+
+## Episode 9: muka merah saat olahraga (YouTube, TikTok)
+
+Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+
+Judul YouTube: Habis Lari Kok Muka Kayak Tomat?! Ini Sebabnya #Shorts
+
+Tenang, itu bukan malu. Badanmu lagi buang panas.
+
+Waktu lari, sebagian besar energi ototmu malah jadi panas. Darah yang nganterin panas itu ke kulit, terus pembuluhnya melebar biar cepet kebuang. Makanya pipi sampai kuping ikut merah.
+
+Siapa temenmu yang paling cepet merah mukanya?
+
+#mukamerah #larisore #sainsolahraga #edukasiolahraga #pedagogyfit
