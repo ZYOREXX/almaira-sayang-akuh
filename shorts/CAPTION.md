@@ -88,7 +88,7 @@ Kamu biasanya kelar olahraga jam berapa?
 
 ## Episode 7: jantung berdebar sebelum mulai (YouTube, TikTok)
 
-Belum tayang, menunggu persetujuan pemilik akun.
+Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
 
 Judul YouTube: Belum Lari Kok Udah Deg-degan?! Ini Sebabnya #Shorts
 
@@ -99,3 +99,17 @@ Itu ulah otakmu. Begitu denger aba-aba, jantung dikabarin lewat saraf, terus adr
 Kamu paling deg-degan sebelum ngapain?
 
 #jantungberdebar #adrenalin #lari #edukasiolahraga #pedagogyfit
+
+## Episode 8: mitos sit-up 100x bikin sixpack (YouTube, TikTok)
+
+Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+
+Judul YouTube: Sit-Up 100x Sehari, Kok Masih Buncit?! #Shorts
+
+Sixpack-mu sebenernya udah ada, cuma lagi ngumpet di bawah lemak.
+
+Pernah ada 13 orang yang disuruh sit-up sampai 5.004 kali dalam 27 hari. Lingkar pinggangnya? Gak berubah. Lemak itu turunnya barengan dari seluruh badan, pas energi yang keluar lebih banyak dari yang masuk.
+
+Rekor sit-up kamu berapa kali?
+
+#situp #sixpack #lemakperut #edukasiolahraga #pedagogyfit
