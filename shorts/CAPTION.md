@@ -4,6 +4,8 @@ Hook di baris pertama, satu pertanyaan di akhir, 5 tagar. Versi panjang dan sumb
 
 ## Episode 1: pegal setelah leg day (TikTok)
 
+TikTok, tayang 22 Desember 2026: https://www.tiktok.com/@pedagogy.fit/video/7722104676296101121
+
 Leg day kemarin, turun tangga hari ini jadi horor.
 
 Asam laktat sering dituduh, padahal ada studi lari turunan yang laktatnya nggak naik tapi pesertanya tetap pegal.
@@ -13,6 +15,8 @@ Kamu pegalnya muncul besoknya atau lusa?
 #legday #doms #pegalotot #gym #edukasiolahraga
 
 ## Episode 2: kram saat olahraga (TikTok)
+
+TikTok, tayang 22 Desember 2026: https://www.tiktok.com/@pedagogy.fit/video/7722104756675693825
 
 Minum udah rajin, betis tetap kram.
 
@@ -25,6 +29,8 @@ Kamu paling sering kram di betis atau paha?
 ## Episode 3: nyeri perut samping (YouTube, TikTok)
 
 YouTube, tayang 22 Desember 2026: https://www.youtube.com/shorts/H_MDJmjejyk
+
+TikTok, tayang 22 Desember 2026: https://www.tiktok.com/@pedagogy.fit/video/7722104814477266183
 
 Lagi asyik lari, perut samping kayak ditusuk jarum.
 
