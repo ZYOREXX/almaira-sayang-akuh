@@ -72,7 +72,9 @@ Siapa yang paling sering ngelarang kamu minum es?
 
 ## Episode 6: mitos olahraga malam bikin susah tidur (YouTube, TikTok)
 
-Belum diunggah.
+YouTube, tayang 22 Desember 2026: https://www.youtube.com/shorts/JXOGXn3nfJs
+
+TikTok, dikirim 22 Desember 2026, masih diproses.
 
 Judul YouTube: Olahraga Malam Bikin Susah Tidur?! Cek Jamnya #Shorts
 
