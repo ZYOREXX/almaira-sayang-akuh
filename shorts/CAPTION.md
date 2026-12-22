@@ -156,7 +156,7 @@ Kamu tim air putih atau tim isotonik?
 
 ## Episode 11: otot kedutan habis olahraga (YouTube, TikTok)
 
-- YouTube: dijadwalkan 23 Desember 2026 pukul 19.30 WIB, karena batas unggah harian channel sudah habis
+- YouTube: dijadwalkan 23 Desember 2026 pukul 23.40 WIB, karena batas unggah harian channel sudah habis
 - TikTok, tayang 22 Desember 2026: https://www.tiktok.com/@pedagogy.fit/video/7722167025107209492
 
 Judul YouTube: Betis Kedutan Sendiri Habis Olahraga?! Ini Sebabnya #Shorts
