@@ -181,35 +181,35 @@ def overlay(t,ov,d):
     def at(x,y): return to_screen(t,warp.p(x,y,cy))
     GAS_T,REM_T=(255,184,122),(134,234,222)
     label(d,t,1.85,3.25,['KRAM!'],72,226,(150,296),size=32)
-    label(d,t,4.5,5.95,['OTOT BETIS'],250,116,at(180,414))
+    label(d,t,4.5,5.95,['OTOT BETIS'],180,126,at(180,414))
     marker(ov,t,6.0,7.6,'<<','MUNDUR')
     marker(ov,t,7.6,15.8,'>','SAAT SEGAR')
     marker(ov,t,15.8,21.2,'>>','MAKIN LELAH')
     marker(ov,t,30.0,34.6,'>','PELAN')
     # the two sensors
-    label(d,t,8.2,11.5,['SPINDEL OTOT','= GAS'],98,150,at(100,494),col=GAS_T,plate=True)
-    label(d,t,9.6,11.5,['ORGAN GOLGI','= REM'],246,150,at(322,484),col=REM_T,plate=True)
+    label(d,t,8.2,11.5,['SPINDEL OTOT','= GAS'],98,122,at(100,494),col=GAS_T)
+    label(d,t,9.6,11.5,['ORGAN GOLGI','= REM'],258,138,at(322,484),col=REM_T)
     # spinal cord
-    label(d,t,13.2,15.7,['SUMSUM TULANG','BELAKANG'],180,152,at(100,I.CY-70),plate=True)
-    label(d,t,14.1,15.7,['SARAF PENGGERAK'],230,386,at(I.SOMA[0],I.SOMA[1]+14),plate=True)
-    label(d,t,13.6,19.8,['(TEORI NEUROMUSKULAR)'],180,408,None,size=16,plate=True)
-    label(d,t,16.6,19.8,['GAS NAIK'],82,150,at(150,I.CY-48),col=GAS_T,plate=True)
-    label(d,t,17.8,19.8,['REM MELEMAH'],106,386,at(I.INTER[0],I.INTER[1]+8),col=REM_T,plate=True)
-    label(d,t,23.2,25.3,['KRAM'],250,116,at(180,414),size=32)
+    label(d,t,13.2,15.7,['SUMSUM TULANG','BELAKANG'],180,112,at(100,I.CY-70),plate=True)
+    label(d,t,14.1,15.7,['SARAF PENGGERAK'],238,456,at(I.SOMA[0],I.SOMA[1]+14),plate=True)
+    label(d,t,13.6,19.8,['(TEORI NEUROMUSKULAR)'],180,486,None,size=16,plate=True)
+    label(d,t,16.6,19.8,['GAS NAIK'],82,132,at(150,I.CY-48),col=GAS_T,plate=True)
+    label(d,t,17.8,19.8,['REM MELEMAH'],106,458,at(I.INTER[0],I.INTER[1]+8),col=REM_T,plate=True)
+    label(d,t,23.2,25.3,['KRAM'],180,118,at(180,414),size=32)
     # blood vessel: fluids and salt are still flowing
     if 26.6<=t<28.9:
         for name,cells,aim,x,col in (('AIR',I.WATER,140,92,(166,224,252)),('GARAM',I.SALT,232,268,CREAM)):
             x0,y0,v=min(cells,key=lambda c: abs(I.flow(c[0],c[2],27.7)-aim))
             label(d,t,26.6,28.9,[name],x,150,at(I.flow(x0,v,t),y0),col=col,plate=True)
-    label(d,t,26.3,28.9,['CAIRAN CUKUP PUN','TETAP BISA KRAM'],180,388,None,size=32,plate=True)
-    label(d,t,30.3,32.4,['REGANGKAN'],180,154,None,size=32,plate=True)
-    label(d,t,32.6,34.5,['REM AKTIF LAGI'],232,149,at(322,484),col=REM_T)
-    label(d,t,35.7,38.6,['KRAM DISERTAI PUSING','ATAU URINE GELAP?','KE DOKTER.'],180,152,None,size=32,plate=True)
+    label(d,t,26.3,28.9,['CAIRAN CUKUP PUN','TETAP BISA KRAM'],180,450,None,size=32,plate=True)
+    label(d,t,30.3,32.4,['REGANGKAN'],180,126,None,size=32)
+    label(d,t,32.6,34.5,['REM AKTIF LAGI'],232,132,at(322,484),col=REM_T)
+    label(d,t,35.7,38.6,['KRAM DISERTAI PUSING','ATAU URINE GELAP?','KE DOKTER.'],180,112,None,size=32,plate=True)
     if 35.9<=t<38.6:
         al=prog(t,35.9,36.3)*(1-prog(t,38.4,38.6))
-        d.rectangle([W//2-262,620,W//2+262,686],fill=DARK+(int(al*200),))
+        d.rectangle([W//2-262,500,W//2+262,566],fill=DARK+(int(al*200),))
         for i,l in enumerate(('SUMBER: SCHWELLNUS 1997 & 2011,','MILLER DKK. 2022')):
-            shadowed(d,(W//2,640+i*28),l,font(16),al,anchor='mm')
+            shadowed(d,(W//2,520+i*28),l,font(16),al,anchor='mm')
 
 def frame(t):
     img,kind=native(t)

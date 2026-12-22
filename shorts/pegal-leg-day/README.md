@@ -8,7 +8,7 @@ Short edukasi olahraga bergaya pixel art. 40,5 detik, 1080x1920, 30 fps, tanpa n
 - `src/build.sh`: render ulang dari kode
 - Logo, nama akun, dan letaknya: `../merek/` (dipakai bersama semua episode)
 
-Zona aman (1080x1920): logo, nama akun, dan penanda waktu mengikuti `../merek/README.md`. Teks isi ada di y 416-1530; "+ BENGKAK" dan "+ LEBIH TAHAN" adalah yang paling bawah.
+Zona aman (1080x1920): logo, nama akun, dan penanda waktu mengikuti `../merek/README.md`. Teks isi ada di y 400-1450, di atas area watermark.
 
 ## Caption
 

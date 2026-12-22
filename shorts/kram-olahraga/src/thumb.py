@@ -1,6 +1,7 @@
 """Thumbnail 1080x1920: potongan betis yang kram, judul di atas, inset kaki, logo di bawah."""
 import sys
 from kram import *
+for n in ('motor','gas','b1','b2','b3','b4'): I.PATHS[n]=I.PATHS[n]*0-999      # tanpa garis saraf di belakang logo
 img=inside_frame(4.6,cy=8)
 big=Image.fromarray(img).resize((W,H),Image.NEAREST).convert('RGBA')
 leg_,calf=outside_frame(3.0)                                     # round inset: the leg itself

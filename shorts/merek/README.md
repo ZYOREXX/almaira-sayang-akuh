@@ -1,30 +1,30 @@
 # Panduan merek Pedagogy Fit untuk video vertikal
 
-Logo, nama akun, dan penanda waktu selalu digambar oleh `merek.py`. Episode baru cukup mengimpornya, jadi letak dan ukurannya tidak bisa beda antar konten.
+Pilihan pemilik akun, 22 Desember 2026. Berlaku untuk semua konten berikutnya, jangan diubah tanpa diminta.
+
+1. **Watermark video:** logo bersih, warna krem, **tanpa kotak**, kiri bawah, dengan `@pedagogy.fit` di kanannya. Tampil di setiap frame dan tidak bergerak.
+2. **Thumbnail:** logo dan nama akun yang sama, juga **tanpa kotak**, di **tengah bawah**.
+3. **Gambar yang mengalah, bukan logo.** Kaki tokoh, kursi, dan teks digeser supaya tidak menabrak watermark.
+
+Semua digambar oleh `merek.py`. Episode baru cukup mengimpornya, jadi letak dan ukurannya tidak bisa beda antar konten.
 
 ## Letak tetap (kanvas 1080x1920)
 
 | Elemen | Letak | Aturan |
 |---|---|---|
-| Kotak logo | x 120-253, y 288-403 (kiri atas) | Ada di setiap frame, tidak bergerak, ukuran asli 1:1 |
-| Nama akun `@pedagogy.fit` | menempel di kanan logo, baris bawah | Ada di setiap frame |
-| Penanda waktu | menempel di kanan logo, baris atas | Hanya kalau adegan perlu; ujung kanan maksimal x 888 |
-| Judul dan label isi | mulai y 416 | Jangan masuk ke area logo |
-| Kotak merek di thumbnail | x 296-784, y 1500-1662 (tengah bawah) | Bentuk sama di semua thumbnail |
+| Logo video | x 52, y 1470 (pojok kiri atas), ukuran asli 1:1 | Setiap frame |
+| Nama akun | kanan logo, huruf 24 px, sampai sekitar x 501 | Setiap frame |
+| Area kosong untuk watermark | x 48-520, y 1452-1590 | Tidak ada teks lain atau kaki tokoh |
+| Penanda waktu | x 60, y 286 (kiri atas) | Hanya kalau adegan perlu |
+| Logo thumbnail | rata tengah, garis tengah y 1581 | Latar di belakangnya dibuat tenang |
 
-Warna: krem `#FAF6E8` di atas gelap `#0C1014`. Font: Press Start 2P, 24 px.
+Warna: krem `#FAF6E8` dengan bayangan tipis gelap `#0C1014`. Font: Press Start 2P.
 
-## Kenapa kiri atas
+## Cek zona aman
 
-Batas di bawah ini adalah area yang bisa tertutup tombol, judul, atau nama channel. Letak logo memakai batas paling ketat dari ketiganya.
-
-| Platform | Atas | Bawah | Kiri | Kanan | Sumber |
-|---|---|---|---|---|---|
-| YouTube Shorts | 288 | 672 | 48 | 192 | Templat iklan vertikal Google, https://support.google.com/google-ads/answer/9128498 |
-| Instagram Reels | 269 (14%) | 672 (35%) | 65 (6%) | 65 (6%) | Panduan iklan Meta |
-| TikTok | 240 | 660 | 120 | 120, lalu 300 mulai y 840 | Templat In-Feed TikTok, diukur oleh https://shotstack.io/learn/vertical-video-safe-zones/ |
-
-Angka ini dibuat untuk iklan, jadi lebih ketat daripada tampilan video biasa.
+- Sudah dilihat di aplikasi YouTube Shorts di HP pemilik akun (layar tinggi): watermark bebas dari tombol, nama channel, dan judul.
+- Di layar yang lebih pendek (9:16), nama channel dan judul tampil di atas video. Perkiraan pihak ketiga untuk Shorts biasa: 390 px terbawah (mulai y 1530), jadi bagian bawah logo mungkin ikut tertutup. Sumber: https://filmscribe.ai/en/tools/youtube-shorts-safe-zone
+- Kalau video dipakai sebagai **iklan**, area ini tidak aman: Google meminta 672 px terbawah dikosongkan (https://support.google.com/google-ads/answer/9128498).
 
 ## Cara pakai
 

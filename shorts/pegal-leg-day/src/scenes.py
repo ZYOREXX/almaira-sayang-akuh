@@ -174,7 +174,7 @@ def S_stairs(t):
         if int(t*12)%2: 
             for a in (-1,1): pline(im,[(k[0]+a*13,k[1]-5),(k[0]+a*15,k[1]),(k[0]+a*13,k[1]+5)],(255,255,255))
     krek(im,132,236,t,1.5)
-    im=shift(im,36); timelab(im,'>','H+1 LEG DAY'); big(im,110,['TURUN TANGGA','JADI HOROR?!'],t,-.3,[(255,255,255),(255,214,60)]) if t<3.6 else 0
+    im=shift(im,36); timelab(im,'>','H+1 LEG DAY'); big(im,107,['TURUN TANGGA','JADI HOROR?!'],t,-.3,[(255,255,255),(255,214,60)]) if t<3.6 else 0
     return im
 def vhs(im,t,k=1.):
     o=im.copy(); rg=np.random.RandomState(int(t*30))
@@ -185,20 +185,20 @@ def vhs(im,t,k=1.):
 def S_rew(t):
     """1.0s"""
     im=S_stairs(max(0,2.6-t*5.2)) if t<.5 else S_gym(max(0,2.2-(t-.5)*4),True)
-    im=vhs(im,t); rect(im,0,66,W,106,BASE); timelab(im,'<<','MUNDUR 1 HARI'); return im
+    im=vhs(im,t); rect(im,0,60,W,84,BASE); timelab(im,'<<','MUNDUR 1 HARI'); return im
 def depth(t):
     """squat depth 0..1; rep = 2 beats"""
     a=(t/1.5)%1; return ease(a/.58) if a<.58 else 1-ease((a-.58)/.36)
 def S_gym(t,bare=False):
     """4.0s, 2 reps then iris to thigh"""
     im=gym().copy(); on=int(t*6)%7!=0; text(im,135,118,'LEG DAY!!!',(255,110,170) if on else (110,60,96),'ps2p',16,1,'c',(90,24,66) if on else OUT)
-    d=depth(t); down=(t/1.5)%1<.58; hip=(118-d*28,308+d*28); lean=.12+d*.62
+    d=depth(t); down=(t/1.5)%1<.58; hip=(118-d*28,286+d*28); lean=.12+d*.62
     sh=(hip[0]+math.sin(lean)*40,hip[1]-math.cos(lean)*40); bar=(sh[0]-15,sh[1]+1)
-    ball(im,124,386,54,ramp('2a1e30','2a1e30','2a1e30','2a1e30'),ol=None,ry=7)
+    ball(im,124,364,54,ramp('2a1e30','2a1e30','2a1e30','2a1e30'),ol=None,ry=7)
     def plate(S):
         ball(im,bar[0],bar[1],27,GREY); ball(im,bar[0],bar[1],21,ramp('6b1226','a81f33','dc3a44','ff7f74')); ball(im,bar[0],bar[1],8,GREY); ball(im,bar[0],bar[1],3.5,WHITE)
         text(im,bar[0]+1,bar[1]+10,'20',(255,255,255),'ps2p',8,1,'c',None)
-    ft=[(112,373),(124,376)]; w=math.sin(t*60)*d*.8
+    ft=[(112,351),(124,354)]; w=math.sin(t*60)*d*.8
     ball(im,bar[0]+7,bar[1]-3,25,GREY,lum=-.4)
     r=hero(im,(hip[0]+w,hip[1]),lean,ft,[(bar[0]+22,bar[1]+2),(bar[0]+23,bar[1]+4)],'strain' if d>.25 else 'smug',t,1,1.,(4,2),front=plate)
     if d>.4: sweat(im,r['hd'][0],r['hd'][1]-12,t,3,8)
@@ -270,9 +270,9 @@ def S_sarco(t):
     if t<1.5: 
         label(im,'MIOSIN',135,207,135,243,t,.15,1.5,(255,154,216)); label(im,'AKTIN',222,297,200,273,t,.35,1.5,(123,232,216))
         text(im,135,106,'OTOT = TARIK TAMBANG',(255,255,255),'ps2p',8,1,'c') if t>.1 else 0
-    elif t<2.4: text(im,135,106,'DITARIK SAMBIL',(255,255,255),'ps2p',8,1,'c'); text(im,135,117,'TETAP MENAHAN!',(255,214,60),'ps2p',8,1,'c')
+    elif t<2.4: text(im,135,103,'DITARIK SAMBIL',(255,255,255),'ps2p',8,1,'c'); text(im,135,115,'TETAP MENAHAN!',(255,214,60),'ps2p',8,1,'c')
     else:
-        krek(im,135,212,t,2.4,'PLOP!'); text(im,135,106,'BEBERAPA SARKOMER',(255,255,255),'ps2p',8,1,'c'); text(im,135,117,'KETARIK BERLEBIHAN',(255,127,116),'ps2p',8,1,'c')
+        krek(im,135,212,t,2.4,'PLOP!'); text(im,135,103,'BEBERAPA SARKOMER',(255,255,255),'ps2p',8,1,'c'); text(im,135,115,'KETARIK BERLEBIHAN',(255,127,116),'ps2p',8,1,'c')
         rg=np.random.RandomState(4)
         for k in range(16):
             q=t-2.4; an=rg.uniform(0,6.28); v=rg.uniform(40,150); x,y=135+math.cos(an)*v*q,252+math.sin(an)*v*q+90*q*q; 
@@ -281,14 +281,14 @@ def S_sarco(t):
 def S_lab(t):
     """4.5s lactate suspect line-up"""
     im=vgrad(['20303c','2a3e4a','334a56']); 
-    for i,y in enumerate(range(166,390,28)): rect(im,0,y,W,y+1,(70,98,108)); text(im,8,y-9,str(160-i*10),(110,144,150),'ps2p',8,1,'l',None); text(im,W-8,y-9,str(160-i*10),(110,144,150),'ps2p',8,1,'r',None)
-    rect(im,0,392,W,H,(24,32,42)); rect(im,0,390,W,393,(90,118,126))
+    for i,y in enumerate(range(166,350,28)): rect(im,0,y,W,y+1,(70,98,108)); text(im,8,y-9,str(160-i*10),(110,144,150),'ps2p',8,1,'l',None); text(im,W-8,y-9,str(160-i*10),(110,144,150),'ps2p',8,1,'r',None)
+    rect(im,0,366,W,H,(24,32,42)); rect(im,0,364,W,367,(90,118,126))
     # lamp cone
     if t<2.1:
         m=np.abs(XX-135)<(YY-0)*.33+10; dith(im,np.where(m,.22,0),(236,236,170)); im[~m]=(im[~m]*.55).astype(np.uint8)
     out=ease(prog(t,3.65,4.8)); lx=135+out*190; bob=abs(math.sin(t*9))*7*(1 if out>0 else 0); cool=t>=2.9
-    ball(im,lx,394,40,ramp('141c26','141c26','141c26','141c26'),ol=None,ry=6)
-    ly=338-bob+(2*math.sin(t*40) if t<2 else 0); laktat(im,lx,ly,48,t,'scared' if t<2 else 'happy' if t<2.9 else 'ok',cool,(1.6*math.sin(t*5),0))
+    ball(im,lx,368,40,ramp('141c26','141c26','141c26','141c26'),ol=None,ry=6)
+    ly=312-bob+(2*math.sin(t*40) if t<2 else 0); laktat(im,lx,ly,48,t,'scared' if t<2 else 'happy' if t<2.9 else 'ok',cool,(1.6*math.sin(t*5),0))
     if t<2.2: 
         rrect(im,lx-34,ly+18,lx+34,ly+42,ramp('5a6480','aab4cc','f4f4ea','ffffff')); text(im,lx,ly+26,'LAKTAT',OUT,'ps2p',8,1,'c',None); ball(im,lx-34,ly+30,6,GREEN); ball(im,lx+34,ly+30,6,GREEN); sweat(im,lx,ly-34,t,4,2)
     else:
@@ -296,10 +296,10 @@ def S_lab(t):
         if out>0 or t>2.9: rrect(im,sx-13,ly+22,sx+13,ly+44,ramp('5a3418','7a4a22','a8692f','d29650')); rect(im,sx-5,ly+17,sx+6,ly+20,OUT); rect(im,sx-2,ly+22,sx+3,ly+44,YEL[2])
         ax=lx-52; caps(im,[((lx-42,ly+6),(ax-6,ly-14+7*math.sin(t*16)),4,4)],GREEN) if t>2.9 else 0
     timelab(im,'>>','BEBERAPA MENIT')
-    if t<2.05: big(im,110,['TERSANGKA:','ASAM LAKTAT?'],t,.05,[(255,255,255),(200,255,134)])
+    if t<2.05: big(im,107,['TERSANGKA:','ASAM LAKTAT?'],t,.05,[(255,255,255),(200,255,134)])
     if .5<t<.62 or 1.2<t<1.3: im=np.minimum(255,im.astype(int)+110).astype(np.uint8)
     if t>=2.05:
-        text(im,135,106,'LARI TURUNAN: LAKTAT NORMAL,',(255,255,255),'ps2p',8,1,'c'); text(im,135,118,'BESOKNYA TETAP PEGAL!',(255,214,60),'ps2p',8,1,'c'); text(im,135,130,'(SCHWANE DKK., 1983)',(150,176,184),'ps2p',8,1,'c')
+        text(im,135,104,'LARI TURUNAN: LAKTAT NORMAL,',(255,255,255),'ps2p',8,1,'c'); text(im,135,117,'BESOKNYA TETAP PEGAL!',(255,214,60),'ps2p',8,1,'c'); text(im,135,130,'(SCHWANE DKK., 1983)',(150,176,184),'ps2p',8,1,'c')
         p=prog(t,2.05,2.17); k=lerp(2.6,1,p)
         if out<=0: 
             I=np.zeros((60,230,3),np.uint8); I[:]=(1,2,3); rect(I,4,10,226,50,(220,48,60)); rect(I,8,14,222,46,(1,2,3)); m=tmask('BUKAN PELAKU!','ps2p',16); stamp(I,m,115-m.shape[1]/2,23,(220,48,60)); an=-.16; Y0=216; u=((XX-135)*math.cos(an)+(YY-Y0)*math.sin(an))/k+115; v=(-(XX-135)*math.sin(an)+(YY-Y0)*math.cos(an))/k+30; ok=(u>=0)&(u<230)&(v>=0)&(v<60); C=I[np.clip(v,0,59).astype(int),np.clip(u,0,229).astype(int)]; hit=ok&(C[:,:,0]==220); big_=ok&(v>8)&(v<52)&(u>2)&(u<228); im[big_]=(im[big_]*.25+np.array((250,240,226))*.75).astype(np.uint8); im[hit]=(220,48,60)
@@ -333,16 +333,16 @@ def S_clean(t):
         if t>3.9: y-=0
         neutro(im,x,y,13,t,i,'angry' if t<3 else 'ok')
     if t>1.9:
-        for i,(ax,ay,bx,by,cx_,cy) in enumerate(((-30,230,96,214,176,262),(300,310,196,286,100,322),(-30,350,70,300,150,220))):
+        for i,(ax,ay,bx,by,cx_,cy) in enumerate(((-30,230,96,214,176,262),(300,310,196,286,100,310),(-30,350,70,300,150,220))):
             q=t-1.9-i*.25
             if q<=0: continue
             p=prog(q,0,.9); p2=ease(prog(q,1.,2.6)); x=lerp(lerp(ax,bx,eout(p)),cx_,p2); y=lerp(lerp(ay,by,eout(p)),cy,p2)+2*math.sin(t*6+i); dr=0 if (cx_>bx) else math.pi
             macro(im,x,y,25,t,i,dr)
             if int(t*6+i)%3==0: text(im,x+(28 if dr==0 else -28),y-26,'NYAM',(255,210,122),'ps2p',8,1,'c')
-    im=shift(im,6); timelab(im,'>>','BEBERAPA JAM')
-    if t<2: text(im,135,107,'NEUTROFIL: UNIT DARURAT',(214,205,240),'ps2p',8,1,'c')
-    elif t<5: text(im,135,107,'MAKROFAG: TUKANG BERSIH-BERSIH',(255,210,122),'ps2p',8,1,'c')
-    if t>3.3: big(im,366,['+ BENGKAK'],t,3.3,[(255,176,188)])
+    timelab(im,'>>','BEBERAPA JAM')
+    if t<2: text(im,135,102,'NEUTROFIL: UNIT DARURAT',(214,205,240),'ps2p',8,1,'c')
+    elif t<5: text(im,135,102,'MAKROFAG: TUKANG BERSIH-BERSIH',(255,210,122),'ps2p',8,1,'c')
+    if t>3.3: big(im,342,['+ BENGKAK'],t,3.3,[(255,176,188)])
     return im
 def S_nerve(t):
     """3.5s: chemicals sensitise nerve"""
@@ -358,10 +358,10 @@ def S_nerve(t):
     if not al:
         for dx,dy,c in ((0,0,1),(9,5,0),(1,11,0)): ball(im,86+dx+math.sin(t*4),146+dy,4.4,ramp('4a2f86','7a48c0','a873f0','dcc0ff') if c else ramp('8a2a10','d04a1c','ff7a34','ffc890'))
         label(im,'BRADIKININ + NGF',120,106,88,140,t,.35,3,(220,192,255))
-    if not al: label(im,'SARAF',76,362,122,276,t,.15,3,(255,240,154))
+    if not al: label(im,'SARAF',76,342,122,276,t,.15,3,(255,240,154))
     if al:
         for i in range(3): r=(t*70+i*30)%90+44; m=np.abs(np.hypot(XX-135,YY-240)-r)<1.2; im[m]=(255,120,110)
-        big(im,110,['SARAF JADI','SUPER PEKA!'],t,2.0,[(255,255,255),(255,127,116)])
+        big(im,107,['SARAF JADI','SUPER PEKA!'],t,2.0,[(255,255,255),(255,127,116)])
         im=np.roll(im,int(2*math.sin(t*70)),1)
     return im
 CH=ramp('6b1226','b01f30','e8404a','ff8a7a')
@@ -372,23 +372,23 @@ def chair(im,x,y):
     caps(im,[((x-24,y),(x+24,y),4.6,4.6)],CH)
 def S_chair(t):
     """3.0s: attempts to sit"""
-    im=shift(house(),34); rect(im,0,378,W,H,(150,96,72)); 
-    for y in range(378,H,17): rect(im,0,y,W,y+1,(116,68,56))
-    for i,y in enumerate(range(378,H,17)): 
+    im=shift(house(),34); rect(im,0,340,W,H,(150,96,72)); 
+    for y in range(340,H,17): rect(im,0,y,W,y+1,(116,68,56))
+    for i,y in enumerate(range(340,H,17)): 
         for x in range((i%2)*30,W,60): rect(im,x,y,x+1,y+17,(116,68,56))
-    rect(im,0,374,W,379,(214,196,170)); ball(im,112,400,62,ramp('6e4434','6e4434','6e4434','6e4434'),ol=None,ry=7)
-    q=ease(prog(t,.1,1.55)); hit=t>=1.75; sh=math.sin(t*66)*(1.8*q if not hit else 1.2); drop=eout(prog(t,1.62,1.75)); jump=math.sin(prog(t,1.78,2.35)*3.14)*30; hy=lerp(lerp(302,322,q),332,drop)-jump
-    chair(im,104,342); hx_=lerp(122,106,max(q*.7,drop)); lean=lerp(.2,.62,q) if not hit else -.05
+    rect(im,0,336,W,341,(214,196,170)); ball(im,112,362,62,ramp('6e4434','6e4434','6e4434','6e4434'),ol=None,ry=7)
+    q=ease(prog(t,.1,1.55)); hit=t>=1.75; sh=math.sin(t*66)*(1.8*q if not hit else 1.2); drop=eout(prog(t,1.62,1.75)); jump=math.sin(prog(t,1.78,2.35)*3.14)*30; hy=lerp(lerp(264,284,q),294,drop)-jump
+    chair(im,104,304); hx_=lerp(122,106,max(q*.7,drop)); lean=lerp(.2,.62,q) if not hit else -.05
     hands=[(hx_+44,hy-34+sh),(hx_+46,hy-28-sh)] if not hit else [(hx_-30,hy-84),(hx_+46,hy-44+3*math.sin(t*40))]
-    r=hero(im,(hx_+sh*.4,hy),lean,[(136,387-jump*.4),(148,390-jump*.4)],hands,'pain' if not hit else 'scream',t,1,1.,(sh*.5,0),jit=sh*1.4); sweat(im,r['hd'][0],r['hd'][1]-12,t,5,6)
-    krek(im,196,322,t,1.75,'ADUH!!',(255,127,116))
+    r=hero(im,(hx_+sh*.4,hy),lean,[(136,349-jump*.4),(148,352-jump*.4)],hands,'pain' if not hit else 'scream',t,1,1.,(sh*.5,0),jit=sh*1.4); sweat(im,r['hd'][0],r['hd'][1]-12,t,5,6)
+    krek(im,196,284,t,1.75,'ADUH!!',(255,127,116))
     timelab(im,'>>','HARI 1-3')
     # pain meter
     v=clamp(.35+.35*q+.3*drop); rrect(im,28,150+48,42,338,GREY); rect(im,30,200,40,336,(20,22,30)); top=336-136*v+math.sin(t*30)*1.5; n=np.arange(int(top),336)
     for y in n: im[max(200,y),30:40]=RED[2] if y<244 else ORNG[2] if y<290 else GREEN[2]
     text(im,37,186,'PEGAL',(255,255,255),'ps2p',8,1,'c'); 
-    if hit: big(im,110,['PUNCAK PEGAL','HARI KE 1-3'],t,1.75,[(255,255,255),(255,127,116)])
-    else: text(im,135,110,'MISI: DUDUK.',(255,255,255),'ps2p',16,1,'c',OUT,2)
+    if hit: big(im,107,['PUNCAK PEGAL','HARI KE 1-3'],t,1.75,[(255,255,255),(255,127,116)])
+    else: text(im,135,107,'MISI: DUDUK.',(255,255,255),'ps2p',16,1,'c',OUT,2)
     if hit and t<2.1: im=np.roll(im,int(5*math.sin(t*80)*(1-prog(t,1.75,2.1))),0)
     return im
 def S_fix(t):
@@ -403,15 +403,15 @@ def S_fix(t):
             x,y=30+k*36,226+(k*47)%130; r=4+3*math.sin(t*9+k*2); 
             if r>2: spark(im,x,y,r,(255,240,160),n=4,inner=.25,ol=None)
     vessel(im,116,34,t,40)
-    for i,(x,y,f,ax) in enumerate(((78,226,1,-40),(196,238,-1,310),(66,292,1,-40),(206,300,-1,310),(94,336,1,-40))):
+    for i,(x,y,f,ax) in enumerate(((78,226,1,-40),(196,238,-1,310),(66,292,1,-40),(206,300,-1,310),(116,316,1,-40))):
         q=eout(prog(t,.05+i*.12,.7+i*.12)); X=lerp(ax,x,q); hm=(t*2+i*.31)%1; hm=eout(hm*2.4) if hm<.42 else 1-ease((hm-.42)/.58)
         if done: Y=y-abs(math.sin(t*8+i))*9; hm=0
         else: Y=y+2*math.sin(t*6+i)
         satel(im,X,Y,17,t,i,hm if q>.9 or 1 else None,f)
         if not done and q>=1 and (t*2+i*.31)%1<.16+.26 and (t*2+i*.31)%1>.34: spark(im,X+f*36,Y+10,8,(255,214,60),n=6,rot=t*9)
-    im=shift(im,6); timelab(im,'>>','BEBERAPA HARI KEMUDIAN')
-    if t<3.1: text(im,135,107,'SEL SATELIT: TIM RENOVASI',(123,232,216),'ps2p',8,1,'c')
-    else: big(im,366,['+ LEBIH TAHAN'],t,3.1,[(255,214,60)])
+    timelab(im,'>>','BEBERAPA HARI KEMUDIAN')
+    if t<3.1: text(im,135,102,'SEL SATELIT: TIM RENOVASI',(123,232,216),'ps2p',8,1,'c')
+    else: big(im,342,['+ LEBIH TAHAN'],t,3.1,[(255,214,60)])
     return im
 def S_win(t):
     """5.0s: strut down; punchline"""
@@ -441,7 +441,7 @@ def S_win(t):
     if .2<t<2.8:
         for j in range(5): x,y=r['hd'][0]-34+j*17,r['hd'][1]-24-((j*7)%12)*.6; q=3+2.5*math.sin(t*10+j*2); spark(im,x,y,q,(255,240,160),n=4,inner=.25,ol=None) if q>1.5 else 0
     im=shift(im,36); timelab(im,'>>','H+1 LEG DAY BERIKUTNYA')
-    if t<2.7: big(im,110,['OTOT ADAPTASI','PEGAL BERKURANG'],t,.35,[(255,255,255),(200,255,134)],size=16)
+    if t<2.7: big(im,107,['OTOT ADAPTASI','PEGAL BERKURANG'],t,.35,[(255,255,255),(200,255,134)],size=16)
     if t>=2.85: bubble(im,190,132,['BRO,','LEG DAY LAGI','YUK BESOK?'],t,2.85,(46,16))
     return im
 CUTS=[(S_stairs,3.5),(S_rew,1.0),(S_gym,4.0),(S_tissue,2.5),(S_sarco,4.0),(S_lab,4.5),(S_clean,5.0),(S_nerve,3.5),(S_chair,3.0),(S_fix,4.5),(S_win,5.0)]
