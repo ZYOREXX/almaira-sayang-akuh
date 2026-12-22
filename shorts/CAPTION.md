@@ -127,3 +127,17 @@ Waktu lari, sebagian besar energi ototmu malah jadi panas. Darah yang nganterin 
 Siapa temenmu yang paling cepet merah mukanya?
 
 #mukamerah #larisore #sainsolahraga #edukasiolahraga #pedagogyfit
+
+## Episode 10: mitos isotonik tiap habis olahraga (YouTube, TikTok)
+
+Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+
+Judul YouTube: Isotonik Tiap Habis Olahraga? Cek Dulu Gulanya #Shorts
+
+Jogging setengah jam, minumnya isotonik sebotol. Kebiasaan siapa nih?
+
+Di botol 500 ml ada gula sekitar 2 sendok makan. Itu udah setengah jatah gulamu sehari. Kalau olahraganya gak sampai sejam, air putih aja cukup. Isotonik baru kepake pas kamu gerak lebih dari sejam atau keringetan deres di bawah matahari.
+
+Kamu tim air putih atau tim isotonik?
+
+#isotonik #airputih #mitosolahraga #edukasiolahraga #pedagogyfit

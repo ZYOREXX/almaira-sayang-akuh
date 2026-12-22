@@ -74,7 +74,7 @@ def sendok(a,x,y,gula=0.,s=1.):
     if gula>.02:
         h=22*s*gula; m=pmask(a,closed([(x-23*s,y+1),(x-14*s,y-h*.62),(x,y-h),(x+14*s,y-h*.62),(x+23*s,y+1),(x,y+5*s)])); blob(a,m,GU,16*s,ol=(130,136,164))
         r=np.random.RandomState(4)
-        for i in range(int(26*gula)): u,v=r.uniform(-17,17),r.uniform(-.6,.05); X,Y=int(x+u*s*(1+v)),int(y+v*h); a[Y,X]=(168,176,204)
+        for i in range(int(26*gula)): u,v=r.uniform(-17,17),r.uniform(-.6,.05); X,Y=int(x+u*s*(1+v)),int(y+v*h); 0<=X<W and 0<=Y<H and a.__setitem__((Y,X),(168,176,204))
 @lru_cache(None)
 def meja():
     """dapur krem, meja kayu gelap di bawah"""
@@ -82,8 +82,8 @@ def meja():
     for j in range(0,430,36):
         a[j:j+1]=(232,204,164)
         for i in range(-1,8): x=i*60+(30 if (j//36)%2 else 0); 0<=x<W and a.__setitem__((slice(j,min(j+36,430)),x),(232,204,164))
-    blob(a,pmask(a,rr(-6,176,96,184,2)),KY,4); [line(a,[(x,184),(x,196)],1,P2(KY[0])) for x in (14,78)]
-    for x,c in ((22,(222,96,72)),(48,(240,184,72)),(74,(96,160,120))): blob(a,pmask(a,rr(x-11,146,x+11,176,4)),np.array([mix(c,(40,16,40),.35),c,mix(c,(255,255,255),.35)],np.uint8),6,ol=OL2); shape(a,rr(x-9,141,x+9,147,1),(250,244,232),OL2)
+    blob(a,pmask(a,rr(-6,206,96,214,2)),KY,4); [line(a,[(x,214),(x,226)],1,P2(KY[0])) for x in (14,78)]
+    for x,c in ((22,(222,96,72)),(48,(240,184,72)),(74,(96,160,120))): blob(a,pmask(a,rr(x-11,176,x+11,206,4)),np.array([mix(c,(40,16,40),.35),c,mix(c,(255,255,255),.35)],np.uint8),6,ol=OL2); shape(a,rr(x-9,171,x+9,177,1),(250,244,232),OL2)
     m=YY>=424; a[m]=P2(KY[2]); a[424:427]=P2(KY[4]); a[427:436]=P2(KY[3]); r=np.random.RandomState(1)
     for i in range(30): x,y=r.randint(0,W),r.randint(440,470); a[y:y+1,x:x+r.randint(20,60)]=P2(KY[1])
     d=YY>=462; k=np.clip((YY-462)/22.,0,1)+bayer(XX,YY)*.5; a[d&(k>.3)]=(46,26,24); a[YY>=488]=(38,20,22); return a
@@ -157,3 +157,27 @@ def balon(a,t,k,mood):
     b=a.copy(); wajah(a,x,cy+r*.2,max(r/26.,.8),mood,t)
     if k>.8: 
         for i in range(5): q=(t*1.4+i*.2)%1; an=-math.pi*.15-i*.68; disk(a,x+(r+4+q*20)*math.cos(an),cy+(r+4+q*20)*math.sin(an)+26*q*q,2.4,3,(120,200,244),ol=(30,90,150))
+
+# ---------------------------------------------------------------- toples jatah gula dan yang antre
+def toples(a,x,y0,isi,t,goy=0.):
+    """toples kaca bergaris empat; isi 0..4 sendok. y0 = alas"""
+    x=x+goy; h=150; shape(a,rr(x-52,y0-h,x+52,y0,14),(214,234,240),OL2); tint(a,pmask(a,rr(x-48,y0-h+4,x+48,y0-4,12)),(236,248,250),.7)
+    if isi>.02:
+        yi=y0-8-isi*32; w=yi+2.4*np.sin(XX/9.+1)+1.2*np.sin(XX/4.3); m=pmask(a,rr(x-47,y0-h+4,x+47,y0-4,12))&(YY>=w); g=np.zeros_like(a); blob(g,pmask(a,rr(x-47,y0-h-20,x+47,y0-4,12)),GU,26,ol=None,amb=.05); a[m]=g[m]; r=np.random.RandomState(8); q=m&(r.rand(H,W)<.05); a[q]=(172,180,206)
+    for i in range(1,5): yy=int(y0-8-i*32); a[yy:yy+2,int(x)+26:int(x)+50]=(90,70,96)
+    blob(a,pmask(a,rr(x-48,y0-h-14,x+48,y0-h+3,4)),TT,7,ol=OL2) if isi<0 else None
+    line(a,[(x-40,y0-h+18),(x-40,y0-44)],2,(255,255,255)); shape(a,rr(x-54,y0-h-4,x+54,y0-h+4,3),(196,220,228),OL2)
+def esteh(a,x,y,t,mood='nangis'):
+    P=[(x-20,y-58),(x+20,y-58),(x+15,y),(x-15,y)]; blob(a,pmask(a,P),R('6c2c10','a04c18','d07828','f0a850','fcd090'),13); shape(a,[(x-20,y-58),(x+20,y-58),(x+19,y-48),(x-19,y-48)],(226,240,244),OL2); 
+    for u,v in ((-8,-46),(6,-44)): shape(a,rr(x+u-6,y+v-5,x+u+6,y+v+6,2),(240,220,190),(196,140,90))
+    line(a,[(x+8,y-54),(x+17,y-82)],2,(232,72,88),OL2); wajah(a,x,y-24,.95,mood,t)
+def donat(a,x,y,t,mood='nangis'):
+    blob(a,ell(x,y-24,29,25),R('a05c28','cc8440','ecb070','fcd8a0'),18); blob(a,ell(x,y-27,25,20)&~ell(x,y-46,7,4),R('b83a74','e060a0','f48cc0','fcc0dc'),12,ol=(140,40,90)); r=np.random.RandomState(2)
+    for i in range(16): an=r.uniform(0,6.28); q=r.uniform(.62,.86); u,v=x+25*q*math.cos(an),y-27+20*q*math.sin(an); line(a,[(u,v),(u+3,v+1)],0,((255,240,120),(120,220,240),(255,255,255))[i%3])
+    wajah(a,x,y-26,1.,mood,t)
+def permen(a,x,y,t,mood='nangis'):
+    for q in (-1,1): shape(a,[(x+q*17,y-20),(x+q*33,y-31),(x+q*30,y-20),(x+q*33,y-9)],(120,210,150),OL2)
+    blob(a,ell(x,y-20,19,18),R('1e7a54','3cac78','74d4a0','b8f0cc'),13); wajah(a,x,y-20,.85,mood,t)
+def tirai(a,k):
+    """pintu gulung warung menutup sampai k 0..1"""
+    y=int(k*H); m=YY<y; r=(YY-y)%16; c=np.where((r<2)[...,None],(74,84,112),np.where((r<9)[...,None],(142,156,186),(112,124,156))); a[m]=c[m]; a[max(y-6,0):y]=(60,66,92); y>14 and shape(a,rr(160,y-13,200,y-5,3),(220,180,80),OL2); return a
