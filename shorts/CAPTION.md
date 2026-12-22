@@ -1,6 +1,6 @@
 # Caption pendek per platform
 
-Hook di baris pertama, satu pertanyaan di akhir, 5 tagar. Versi panjang dan sumber ilmiahnya ada di README tiap episode.
+Hook di baris pertama, satu pertanyaan di akhir, 5 tagar. Khusus YouTube, tagar `#short` wajib ada di depan 5 tagar itu (permintaan pemilik akun). Versi panjang dan sumber ilmiahnya ada di README tiap episode.
 
 ## Episode 1: pegal setelah leg day (TikTok)
 
@@ -141,3 +141,17 @@ Di botol 500 ml ada gula sekitar 2 sendok makan. Itu udah setengah jatah gulamu 
 Kamu tim air putih atau tim isotonik?
 
 #isotonik #airputih #mitosolahraga #edukasiolahraga #pedagogyfit
+
+## Episode 11: otot kedutan habis olahraga (YouTube, TikTok)
+
+Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+
+Judul YouTube: Betis Kedutan Sendiri Habis Olahraga?! Ini Sebabnya #Shorts
+
+Lagi selonjoran habis olahraga, eh betisnya joget sendiri.
+
+Itu sarafnya yang masih suka nyala walau kamu udah diem. Ada atlet sehat yang dicek pakai USG, ototnya kedutan sampai 17 kali dalam 2 menit. Biasanya ilang sendiri. Kalau ototnya makin lemah atau mengecil, baru cek ke dokter.
+
+Kamu paling sering kedutan di mana?
+
+#kedutan #betis #latihankaki #edukasiolahraga #pedagogyfit

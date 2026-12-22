@@ -7,6 +7,7 @@ Pilihan pemilik akun. Ikuti untuk setiap video dan thumbnail baru di `shorts/`.
 - Kalau gambar atau teks menabrak watermark, geser gambarnya, bukan logonya.
 - **Gaya video:** pixel art sains seperti @8bit_sciences, bersih, sedikit teks, warna tidak ramai. Semua gambar dibuat sendiri. Contoh acuan: `shorts/kram-olahraga`.
 - **Bahasa:** Indonesia santai, fakta sesuai jurnal, sumber dan DOI dicatat di README episode.
+- **Tagar YouTube:** wajib ada `#short` di setiap caption YouTube.
 - **Unggah:** minta konfirmasi pemilik akun dulu sebelum menerbitkan ke YouTube atau platform lain.
 
 Detail letak dan ukuran: `shorts/merek/README.md`.
