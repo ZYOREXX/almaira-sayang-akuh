@@ -4,6 +4,7 @@ Short edukasi olahraga bergaya pixel art. 40,5 detik, 1080x1920, 30 fps, tanpa n
 
 - `pegal-leg-day.mp4`: video siap unggah
 - `cover.png`: gambar sampul
+- `thumbnail.png`: thumbnail YouTube (`src/thumb.py`), logo di bawah
 - `src/build.sh`: render ulang dari kode
 - Nama akun: ubah `HANDLE` di `src/px.py`. Logo: `src/logo.png`
 
