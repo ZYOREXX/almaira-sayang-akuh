@@ -34,7 +34,7 @@ Simpan dulu buat sebelum main, terus tag teman yang langganan kram.
 | 210 triatlet | Elektrolit darah dan perubahan berat badan tidak berbeda; faktor risiko: waktu lomba lebih cepat dan riwayat kram | Schwellnus dkk., 2011, https://doi.org/10.1136/bjsm.2010.078535 |
 | Gas dan rem | Hipotesis kendali neuromuskular: saat lelah, rangsang spindel naik dan hambatan organ Golgi turun | Schwellnus dkk., 1997, https://doi.org/10.1080/026404197367281 |
 | Air + elektrolit bisa bantu | 10 pria, lari turunan di tempat panas; larutan oralit menurunkan kerentanan kram buatan, air putih menaikkannya | Lau dkk., 2021, https://doi.org/10.1186/s12970-021-00414-8 |
-| Air berlebihan bahaya | Risiko hiponatremia (kadar natrium darah terlalu rendah) | Hew-Butler dkk., 2015, https://doi.org/10.1097/JSM.0000000000000221 |
+| Air berlebihan bahaya | Minum jauh melebihi rasa haus adalah penyebab utama hiponatremia (kadar natrium darah terlalu rendah) saat olahraga lama | Hew-Butler dkk., 2017, https://doi.org/10.3389/fmed.2017.00021 |
 | Air acar | Lama kram buatan 84,6 vs 133,7 detik; diduga refleks saraf | Miller dkk., 2010, https://doi.org/10.1249/MSS.0b013e3181c0647e |
 | Regangkan, tanda bahaya | Regangan statis pelan sampai reda; pusing, pingsan, mual, bingung, atau urine gelap perlu segera diperiksa | Miller dkk., 2022, https://doi.org/10.4085/1062-6050-0696.20 |
 | Pernah kram? Waspada | Riwayat kram, peluang kram sekitar 4,4 kali lebih tinggi | dos Santos Costa dkk., 2026, https://doi.org/10.1002/mus.70389 |

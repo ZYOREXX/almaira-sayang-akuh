@@ -260,7 +260,7 @@ def K_drink(t):
         for i,x_ in enumerate((34,52,70)): bottle(o,x_,310-(i%2)*6,.85,1.,None,t,(i-1)*.25)
         poly(o,[(52,292),(72,328),(32,328)],OUT); poly(o,[(52,297),(68,325),(36,325)],GOLD); text(o,53,308,'!',OUT,'ps2p',16,1,'c',None)
         text(o,104,274,'AIR PUTIH',WHT,'ps2p'); text(o,104,286,'BERLEBIHAN',WHT,'ps2p'); text(o,104,302,'ITU BAHAYA!',CORAL,'ps2p')
-        say(o,340,'(HEW-BUTLER DKK., 2015)',DIM,124)
+        say(o,340,'(HEW-BUTLER DKK., 2017)',DIM,124)
         if dx:
             im[262:356,dx:]=o[262:356,:W-dx]
         else: im=o
@@ -320,7 +320,7 @@ def K_stretch(t):
 def K_prevent(t):
     """6.0s: prevention + red flags"""
     im=(court()*.32).astype(np.uint8); timelab(im,'>>','SEBELUM MAIN'); big(im,107,['BIAR NGGAK','KAMBUH'],t,0,[WHT,GOLD])
-    for i,(s,t0) in enumerate((('KENALI PEMICUMU',.4),('ATUR TEMPO MAIN',1.0),('MINUM SESUAI HAUS',1.6),('PERNAH KRAM? WASPADA',2.2))):
+    for i,(s,t0) in enumerate((('KENALI PEMICUMU',.4),('ATUR TEMPO MAIN',1.0),('MINUM CUKUP, JGN LEBAY',1.6),('PERNAH KRAM? WASPADA',2.2))):
         if t<t0: continue
         y=156+i*34; dx=int(-240*(1-eout(prog(t,t0,t0+.25))))
         rrect(im,18+dx,y,232+dx,y+26,NAVY); rrect(im,24+dx,y+5,40+dx,y+21,WHITE); text(im,48+dx,y+10,s,WHT,'ps2p'); check(im,32+dx,y+13,prog(t,t0+.25,t0+.45))
