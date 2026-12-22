@@ -53,3 +53,17 @@ Tiap 10 kg lemak yang hilang, 8,4 kg-nya kamu embusin jadi gas. Sisanya jadi air
 Selama ini kamu ngira lemak perginya ke mana?
 
 #lemak #diet #jogging #edukasiolahraga #pedagogyfit
+
+## Episode 5: mitos air es bikin lemak beku (YouTube, TikTok)
+
+Belum tayang, menunggu konfirmasi pemilik akun.
+
+Judul YouTube: Minum Air Es Bikin Lemak Beku?! Cek Suhunya #Shorts
+
+Tiap pesan es teh, ada aja yang bilang lemakmu bakal beku.
+
+Lemak perut baru mulai beku di sekitar 10 derajat. Lambung yang baru kena minuman 4 derajat paling dingin cuma 21, terus hangat lagi dalam 20-30 menit.
+
+Siapa yang paling sering ngelarang kamu minum es?
+
+#airdingin #mitoskesehatan #lemak #edukasiolahraga #pedagogyfit
