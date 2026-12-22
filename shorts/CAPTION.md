@@ -58,7 +58,7 @@ Selama ini kamu ngira lemak perginya ke mana?
 
 YouTube, tayang 22 Desember 2026: https://www.youtube.com/shorts/2JvmnphvheQ
 
-TikTok, dikirim 22 Desember 2026: masih diproses TikTok
+TikTok, tayang 22 Desember 2026: https://www.tiktok.com/@pedagogy.fit/video/7722132384291802389
 
 Judul YouTube: Minum Air Es Bikin Lemak Beku?! Cek Suhunya #Shorts
 
