@@ -9,7 +9,7 @@ from kram import label, keys, mixim, zoomed, back, merek
 from merek import CREAM, DARK, font, shadowed
 NW,NH,S=360,640,3
 W,H=NW*S,NH*S
-TOTAL=48.0; SPEED=150; CAD=1.45                                         # langkah: 1,45 putaran = 2,9 langkah per detik
+TOTAL=48.0; CAD=1.45; JALAN=.70                                        # langkah: 1,45 putaran = 2,9 langkah per detik
 # ---------------------------------------------------------------- jadwal (detik)
 STAB,POOF=1.6,3.1; JABS=(1.6,2.02)
 DIVE=(4.6,5.6); OFFICE=(8.3,9.2); BUSY=13.2; CRAMP=17.7
@@ -33,41 +33,54 @@ def needle(a,tip,al,t):
     stroke(a,np.linspace(t0-d*12-n*.5,t0-d*112-n*1.6,170),0,(244,250,255)); stroke(a,np.linspace(t0-d*122,t0-d*131,16),1,(56,40,64))
 def pain(a,c,t,k):
     for i in range(10):
-        an=i*math.pi/5+.2; r=30+5*math.sin(t*22+i*2); l=(9 if i%2 else 15)*k
-        if l>2: v=np.array([math.cos(an),math.sin(an)]); stroke(a,np.linspace(np.array(c)+v*r,np.array(c)+v*(r+l),int(l*2)+2),1,(255,236,120),OL)
+        an=i*math.pi/5+.2; r=23+3*math.sin(t*9+i*2); l=(6 if i%2 else 10)*k
+        if l>1.5: v=np.array([math.cos(an),math.sin(an)]); stroke(a,np.linspace(np.array(c)+v*r,np.array(c)+v*(r+l),int(l*2)+2),1,(255,236,120),OL)
 def puff(a,x,y,u):
     for i,(dx,dy) in enumerate(((0,0),(9,-4),(17,2))):
-        r=(3+6*u)*(1-.15*i); disk(a,x+dx+u*26,y+dy-u*7,r,r*.8,(244,252,248),al=.75*(1-u))
+        r=(2+5*u)*(1-.15*i); disk(a,x+dx+u*26,y+dy-u*7,r,r*.8,(244,252,248),al=.75*(1-u))
+# hitungan langkah: satu fase mulus untuk lari, berhenti, jalan pelan, lalu lari lagi. Lintasan bergeser mengikuti langkahnya
+def _laju(t):
+    """(putaran per detik, porsi lari 0..1)"""
+    if t<30: k=1-ease(prog(t,STAB,STAB+.6)); return CAD*k,1.
+    k=ease(prog(t,GO-.15,GO+.75)); return lerp(JALAN,CAD,k),k
+_R=np.array([_laju(t) for t in _T]); _V=_R[:,0]*(P.WALK_V+(P.JOG_V-P.WALK_V)*_R[:,1]); _h=len(_T)*30//int(TOTAL)
+def _jumlah(v):                                                         # awal dihitung dari 0, akhir dihitung mundur dari ujung video
+    c=np.concatenate([[0],np.cumsum((v[1:]+v[:-1])/2)])/240; return np.where(_T<30,c,c-np.interp(TOTAL,_T,c))
+_F,_G=_jumlah(_R[:,0]),_jumlah(_V)
+def fase(t): return float(np.interp(t,_T,_F))
+def geser(t): return float(np.interp(t,_T,_G))
+def langkah(a,b):                                                       # saat telapak mendarat
+    k=np.floor(_F*2+1e-6); i=np.nonzero(np.diff(k)>0)[0]+1; return [float(_T[n]) for n in i if a<=_T[n]<b]
 def outside(t):
     if t<DIVE[1]+.1:
-        p=(CAD*t)%1
         if t<STAB:
-            a,c=P.scene(SPEED*t,P.jog(p),'lari')
-            if t>STAB-.3: needle(a,np.array(c)-np.array([math.cos(.3),math.sin(.3)])*lerp(210,6,ease(prog(t,STAB-.3,STAB))),1,t)
+            a,J=P.scene(geser(t),P.jog(fase(t)),'lari'); c=J['spot']
+            if t>STAB-.3: needle(a,c-np.array([math.cos(.3),math.sin(.3)])*lerp(210,8,ease(prog(t,STAB-.3,STAB))),1,t)
             return a,c
-        q=prog(t,STAB,STAB+.35); pose=P.O.blend(P.jog((CAD*STAB)%1),P.PAIN,ease(q))
-        sh=(math.sin(t*47)*1.4*q,math.sin(t*61)*1.0*q); a,c=P.scene(SPEED*(STAB+.14*(1-(1-q)**2)),pose,'sakit',shake=sh)
+        q=ease(prog(t,STAB,STAB+.55)); po=P.pain(.5-.5*math.cos(2*math.pi*.95*(t-STAB-.3)))
+        hit=sum(math.exp(-(t-j)*5)*math.sin(min(1,(t-j)*9)*math.pi/2) for j in JABS if t>=j)     # tersentak lalu mereda, bukan bergetar
+        po=dict(po,lean=po['lean']+.10*hit,ht=po['ht']-.12*hit); a,J=P.scene(geser(t),P.blend(P.jog(fase(t)),po,q),'sakit'); c=J['spot']
         if t<POOF:
-            far=min(abs(t-j) for j in JABS); r=6+34*ease(clamp(far/.18)) if t<JABS[-1]+.18 else 40+8*math.sin((t-JABS[-1])*9)
-            needle(a,np.array(c)-np.array([math.cos(.3),math.sin(.3)])*r,1,t)
+            far=min(abs(t-j) for j in JABS); r=8+30*ease(clamp(far/.18)) if t<JABS[-1]+.18 else 38+6*math.sin((t-JABS[-1]-.18)*6)
+            needle(a,c-np.array([math.cos(.3),math.sin(.3)])*r,1,t)
         elif t<POOF+.45:
             u=prog(t,POOF,POOF+.45)
             for lay,col in ((3,(204,226,224)),(0,(250,250,242))):
                 for i in range(8):
                     rr=(10+7*((i*5)%8)/8)*(1-u)**.7; x=c[0]-92+(i-3.5)*13+u*(i-3.5)*7; y=c[1]-26+(i-3.5)*4+9*math.sin(i*2.6)-u*(10+(i*3)%7)+lay
                     if rr>1: disk(a,x,y,rr,rr*.82,col)
-        k=max([math.exp(-max(0,t-j)*7) if t>=j else 0 for j in JABS]+[.45+.35*math.sin(t*9)]); pain(a,(c[0],c[1]),t,k)
-        for i in range(6):
-            u=(t*1.3+i*.37)%1; x=c[0]+58+math.cos(-2.4+i*.55)*(48+u*30); y=c[1]-178+math.sin(-2.4+i*.55)*(44+u*26)+u*u*22
-            if u<.8*q: disk(a,x,y,2.6,3.8,(196,236,250),ol=(44,104,140))
+        k=max([math.exp(-(t-j)*5) if t>=j else 0 for j in JABS]+[.55+.25*math.sin(t*6)]); pain(a,c,t,k)
+        hx,hy=J['head']
+        for i in range(5):
+            u=(t*.9+i*.41)%1; an=-2.5+i*.45; x=hx+math.cos(an)*(36+u*22); y=hy-6+math.sin(an)*(34+u*16)+u*u*24
+            if u<.8*q: disk(a,x,y,2,3,(196,236,250),ol=(44,104,140))
         return a,c
-    if t<GO-.05:                                                         # jalan pelan, tangan menekan sisi yang nyeri
-        w=.62*(t-GO); a,c=P.scene(-SPEED*(TOTAL-GO)-52*(GO-t),P.stand(w%1),'tiup' if breath(t)<.5 else 'lari',puff=breath(t))
-        u=(phase(t)%1-.5)/.5
-        if 0<u<1: puff(a,c[0]+122,c[1]-162,u)
-        if t<OUT3[0]: pain(a,c,t,.55*(1-prog(t,41.2,42.4)))
-        return a,c
-    q=ease(prog(t,GO-.05,GO+.6)); a,c=P.scene(-SPEED*(TOTAL-t),P.O.blend(P.stand(0),P.jog((CAD*(t-TOTAL))%1),q),'lari'); return a,c
+    k=_laju(t)[1]; f=fase(t); b=breath(t); po=P.stand(f)
+    if k>0: po=P.blend(po,P.jog(f),k)
+    a,J=P.scene(geser(t),po,'tiup' if b<.5 and k==0 else 'lari',b*(1-k)); c=J['spot']; u=(phase(t)%1-.5)/.5
+    if 0<u<1 and k==0: puff(a,J['mouth'][0]+3,J['mouth'][1],u)
+    if t<OUT3[0]: pain(a,c,t,.7*(1-prog(t,41.2,42.4)))
+    return a,c
 # ---------------------------------------------------------------- 2. isi perut
 def glass(a,x,y):
     shape(a,[(x-13,y-18),(x+13,y-18),(x+9,y+18),(x-9,y+18)],(226,240,244),OL); shape(a,[(x-11,y-9),(x+11,y-9),(x+8,y+15),(x-8,y+15)],(250,164,50)); shape(a,[(x-11,y-9),(x+11,y-9),(x+11,y-6),(x-11,y-6)],(255,206,104))
@@ -165,9 +178,9 @@ def native(t):
         return mixim(A,B,prog(e,.35,.85))
     if t<DIVE[0]:
         a,c=outside(t)
-        if t>3.9: P.O.brackets(a,(int(c[0]),int(c[1])),lerp(64,38,ease(prog(t,3.9,4.25))))
+        if t>3.9: P.O.brackets(a,(int(c[0]),int(c[1])),lerp(54,33,ease(prog(t,3.9,4.25))))
         return a
-    if t<DIVE[1]: a,c=outside(t); P.O.brackets(a,(int(c[0]),int(c[1])),38); return dive(a,inside(t),c,(90,350),*DIVE,6,2.0)
+    if t<DIVE[1]: a,c=outside(t); P.O.brackets(a,(int(c[0]),int(c[1])),33); return dive(a,inside(t),c,(90,350),*DIVE,6,2.0)
     if t<OFFICE[0]: return inside(t)
     if t<OFFICE[1]: return dive(inside(t),crop(office(t),office_view(t)),(112,322),(150,400),*OFFICE,7,2.2)
     if t<WALL[0]: return crop(office(t),office_view(t))

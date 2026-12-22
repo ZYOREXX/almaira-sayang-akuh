@@ -63,7 +63,7 @@ def breaths(a,b,g):                                                 # b(t) naik 
     for t in at_phase(a,b,1.,.5): d=min(1.5,.5/max(K.keys(t,K.RATE),.3)); breathe(t,d,g*.9,False)
 
 # ---- 1. lari, lalu ditusuk
-groove(K.steps(0,K.STAB-.02)); 
+groove([0.]+K.langkah(.05,K.STAB-.02)); 
 for k in (0,1): breathe(.12+k*.69,.3,.05,True); breathe(.46+k*.69,.3,.05,False)
 whoosh(1.25,.4,.10,1500,9000)
 for i,j in enumerate(K.JABS): thud(j,.75-.2*i); beep(j,96,.05,.25); glide(j,.22,2600,900,.07)
@@ -117,18 +117,14 @@ for i,t in enumerate(np.arange(34.6,39.0,.4)): pluck(t,[64,60,57,60,65,60,57,60,
 thud(36.62,.4,52); pluck(36.62,72,.11,-.2,.6); pluck(36.8,79,.11,.2,.7); pad(36.5,2.6,[48,55,60],.026)
 whoosh(K.OUT2[0]-.05,.95,.14,200,5000,False)
 # ---- 6. meredakan
-for a,b in ((39.7,42.2),(45.4,K.GO)):                               # langkah jalan
-    k=0
-    for k in range(-40,1):
-        t=K.GO+(k/2+.25)/.62
-        if a<=t<b: step(t,.10)
+for t in K.langkah(39.7,42.2)+K.langkah(45.4,K.GO+.3): step(t,.10)    # langkah jalan, tepat saat telapak mendarat
 pad(39.6,2.8,[48,55,60,64],.03,.5); [pluck(39.75+j*.42,m,.07,(-1)**j*.25,.5) for j,m in enumerate((64,67,71,72,71,67))]
 breaths(39.9,42.2,.06); whoosh(K.CALM[0],.8,.11,200,3500)
 pad(42.6,2.6,[41,53,57,60],.032,.6); [pluck(43.0+j*.36,m,.065,(-1)**j*.3,.7) for j,m in enumerate((65,69,72,76,72,69))]
 breaths(42.4,45.1,.10)
 for t in at_phase(42.6,45.0,1.,.45): creak(t-.15,.2,.035)
 pad(45.2,2.2,[48,55,60,64],.03,.4); [pluck(45.35+j*.27,m,.075,(-1)**j*.25,.5) for j,m in enumerate((72,76,79,76,74,72))]
-g=[t for t in K.steps(K.GO+.02,K.TOTAL-.01)]; groove(g,8-len(g))
+g=K.langkah(K.GO+.3,K.TOTAL-.02); groove(g,8-len(g))
 for s,n in ((1.8,19),(3.2,23),(5.7,4),(6.2,21),(9.7,21),(14.3,17),(17.8,5),(19.3,25),(K.TEST+.9,25),(K.TEST+2.1,23),(25.7,19),(28.6,20),(29.3,20),(30.8,33),(31.9,16),(34.5,32),(36.6,38),(39.6,13),(40.4,20),(42.8,23),(45.3,28),(45.4,41)): typing(s,n)
 x=(mus*.9+fx)[:N]; x=sosfilt(butter(2,32,'hp',fs=SR,output='sos'),x,axis=0)
 x[:480]*=np.linspace(0,1,480)[:,None]; n=int(.25*SR); x[-n:]*=np.linspace(1,0,n)[:,None]

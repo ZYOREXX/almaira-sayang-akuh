@@ -8,7 +8,8 @@ Alur: lari lalu perut samping serasa ditusuk jarum, masuk ke dalam perut, kantor
 
 - `nyeri-perut-samping.mp4`: video siap unggah
 - `thumbnail.png`: thumbnail sekaligus sampul (`src/thumb.py`)
-- `src/build.sh`: render ulang dari kode (`pelari.py` lintasan, `dalam.py` anatomi, `kantor.py` Pak Diafragma, `stitch.py` alur dan label, `audio.py` suara, `bentuk.py` alat gambar). Memakai `art.py`, `outside.py`, dan `kram.py` dari episode 2
+- `src/build.sh`: render ulang dari kode (`pelari.py` pelari dan lintasan, `dalam.py` anatomi, `kantor.py` Pak Diafragma, `stitch.py` alur dan label, `audio.py` suara, `bentuk.py` alat gambar). Memakai `art.py`, `outside.py` (latar dan warna), dan `kram.py` dari episode 2
+- Pelari digambar sebagai satu badan utuh dari kepala sampai kaki. Lari, berhenti, dan jalan pelan memakai satu hitungan langkah, dan lintasan bergeser secepat telapak yang menapak
 - Logo, nama akun, dan letaknya: `../merek/`
 
 ## Judul
