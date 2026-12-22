@@ -88,7 +88,10 @@ Kamu biasanya kelar olahraga jam berapa?
 
 ## Episode 7: jantung berdebar sebelum mulai (YouTube, TikTok)
 
-Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+Tayang 22 Desember 2026:
+
+- YouTube: https://www.youtube.com/shorts/UMY0otQP5Ek
+- TikTok: sudah dikirim, tautan menyusul
 
 Judul YouTube: Belum Lari Kok Udah Deg-degan?! Ini Sebabnya #Shorts
 
@@ -102,7 +105,10 @@ Kamu paling deg-degan sebelum ngapain?
 
 ## Episode 8: mitos sit-up 100x bikin sixpack (YouTube, TikTok)
 
-Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+Tayang 22 Desember 2026:
+
+- YouTube: https://www.youtube.com/shorts/UUx22soi778
+- TikTok: sudah dikirim, tautan menyusul
 
 Judul YouTube: Sit-Up 100x Sehari, Kok Masih Buncit?! #Shorts
 
@@ -116,7 +122,10 @@ Rekor sit-up kamu berapa kali?
 
 ## Episode 9: muka merah saat olahraga (YouTube, TikTok)
 
-Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+Tayang 22 Desember 2026:
+
+- YouTube: https://www.youtube.com/shorts/VTkU3jvCwH8
+- TikTok: sudah dikirim, tautan menyusul
 
 Judul YouTube: Habis Lari Kok Muka Kayak Tomat?! Ini Sebabnya #Shorts
 
@@ -130,7 +139,10 @@ Siapa temenmu yang paling cepet merah mukanya?
 
 ## Episode 10: mitos isotonik tiap habis olahraga (YouTube, TikTok)
 
-Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+Tayang 22 Desember 2026:
+
+- YouTube: https://www.youtube.com/shorts/fVCMT1Vlimc
+- TikTok: sudah dikirim, tautan menyusul
 
 Judul YouTube: Isotonik Tiap Habis Olahraga? Cek Dulu Gulanya #Shorts
 
@@ -144,7 +156,8 @@ Kamu tim air putih atau tim isotonik?
 
 ## Episode 11: otot kedutan habis olahraga (YouTube, TikTok)
 
-Belum tayang. Diunggah bareng setelah episode 7 sampai 11 selesai semua.
+- YouTube: dijadwalkan 23 Desember 2026 pukul 19.30 WIB, karena batas unggah harian channel sudah habis
+- TikTok: sudah dikirim 22 Desember 2026, tautan menyusul
 
 Judul YouTube: Betis Kedutan Sendiri Habis Olahraga?! Ini Sebabnya #Shorts
 
