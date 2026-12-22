@@ -69,3 +69,17 @@ Lemak perut baru mulai beku di sekitar 10 derajat. Lambung yang baru kena minuma
 Siapa yang paling sering ngelarang kamu minum es?
 
 #airdingin #mitoskesehatan #lemak #edukasiolahraga #pedagogyfit
+
+## Episode 6: mitos olahraga malam bikin susah tidur (YouTube, TikTok)
+
+Belum diunggah.
+
+Judul YouTube: Olahraga Malam Bikin Susah Tidur?! Cek Jamnya #Shorts
+
+Sempatnya olahraga cuma malam? Gas aja, asal jamnya pas.
+
+Yang ringan sampai sedang, selesai 2 jam sebelum tidur masih aman. Kalau latihannya berat banget, kasih jarak 4 jam biar jantung sama suhu badanmu turun dulu.
+
+Kamu biasanya kelar olahraga jam berapa?
+
+#olahragamalam #tidurnyenyak #mitoskesehatan #edukasiolahraga #pedagogyfit
