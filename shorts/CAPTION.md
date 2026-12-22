@@ -39,3 +39,15 @@ Diafragma kram? Itu teori lama. Pas dites waktu nyerinya muncul, ototnya nggak k
 Kamu seringnya kena di kanan atau kiri?
 
 #lari #tipslari #nyeriperut #edukasiolahraga #pedagogyfit
+
+## Episode 4: ke mana lemak pergi (YouTube, TikTok)
+
+Belum tayang, menunggu konfirmasi.
+
+Lemakmu keluarnya lewat mulut, serius.
+
+Kalau lemak turun 10 kg, 8,4 kg-nya diembusin jadi gas. Sisanya jadi air, dan cuma sebagian yang keluar lewat keringat.
+
+Tadinya kamu kira lemak perginya ke mana?
+
+#lemak #dietsehat #jogging #edukasiolahraga #pedagogyfit
