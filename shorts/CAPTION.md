@@ -74,7 +74,7 @@ Siapa yang paling sering ngelarang kamu minum es?
 
 YouTube, tayang 22 Desember 2026: https://www.youtube.com/shorts/JXOGXn3nfJs
 
-TikTok, dikirim 22 Desember 2026, masih diproses.
+TikTok, tayang 22 Desember 2026: https://www.tiktok.com/@pedagogy.fit/video/7722143607137766677
 
 Judul YouTube: Olahraga Malam Bikin Susah Tidur?! Cek Jamnya #Shorts
 
