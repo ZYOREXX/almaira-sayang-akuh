@@ -42,12 +42,14 @@ Kamu seringnya kena di kanan atau kiri?
 
 ## Episode 4: ke mana lemak pergi (YouTube, TikTok)
 
-Belum tayang, menunggu konfirmasi.
+YouTube, tayang 22 Desember 2026: https://www.youtube.com/shorts/wiCm0rBLdq4
+
+TikTok, tayang 22 Desember 2026: https://www.tiktok.com/@pedagogy.fit/video/7722115965000994055
 
 Lemakmu keluarnya lewat mulut, serius.
 
-Kalau lemak turun 10 kg, 8,4 kg-nya diembusin jadi gas. Sisanya jadi air, dan cuma sebagian yang keluar lewat keringat.
+Tiap 10 kg lemak yang hilang, 8,4 kg-nya kamu embusin jadi gas. Sisanya jadi air, dan yang lewat keringat cuma sebagian.
 
-Tadinya kamu kira lemak perginya ke mana?
+Selama ini kamu ngira lemak perginya ke mana?
 
-#lemak #dietsehat #jogging #edukasiolahraga #pedagogyfit
+#lemak #diet #jogging #edukasiolahraga #pedagogyfit
