@@ -85,3 +85,17 @@ Yang ringan sampai sedang, selesai 2 jam sebelum tidur masih aman. Kalau latihan
 Kamu biasanya kelar olahraga jam berapa?
 
 #olahragamalam #tidurnyenyak #mitoskesehatan #edukasiolahraga #pedagogyfit
+
+## Episode 7: jantung berdebar sebelum mulai (YouTube, TikTok)
+
+Belum tayang, menunggu persetujuan pemilik akun.
+
+Judul YouTube: Belum Lari Kok Udah Deg-degan?! Ini Sebabnya #Shorts
+
+Belum lari selangkah pun, jantung udah kayak habis sprint.
+
+Itu ulah otakmu. Begitu denger aba-aba, jantung dikabarin lewat saraf, terus adrenalin nyusul lewat darah. Pelari sprint pernah diukur: lagi santai 67 detak semenit, pas mau start 148.
+
+Kamu paling deg-degan sebelum ngapain?
+
+#jantungberdebar #adrenalin #lari #edukasiolahraga #pedagogyfit
