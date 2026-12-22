@@ -56,7 +56,9 @@ Selama ini kamu ngira lemak perginya ke mana?
 
 ## Episode 5: mitos air es bikin lemak beku (YouTube, TikTok)
 
-Belum tayang, menunggu konfirmasi pemilik akun.
+YouTube, tayang 22 Desember 2026: https://www.youtube.com/shorts/2JvmnphvheQ
+
+TikTok, dikirim 22 Desember 2026: masih diproses TikTok
 
 Judul YouTube: Minum Air Es Bikin Lemak Beku?! Cek Suhunya #Shorts
 
