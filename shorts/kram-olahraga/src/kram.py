@@ -1,18 +1,18 @@
 """Episode 2: kram saat olahraga. Satu alur: lapangan -> ke dalam betis -> saraf -> kembali.
 Format mengikuti genre sains pixel art: hampir tanpa teks, penanda waktu, label tipis."""
-import os, math
+import os, sys, math
 from functools import lru_cache
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 from art import clamp, prog, ease, lerp, stroke, disk
 import inside as I, outside as O
 
 SRC=os.path.dirname(os.path.abspath(__file__))
-EP1=os.path.join(SRC,'..','..','pegal-leg-day','src')
+sys.path.insert(0,os.path.join(SRC,'..','..','merek')); import merek
+from merek import CREAM, DARK, font, shadowed
 NW,NH,K=360,640,3
 W,H=NW*K,NH*K
 TOTAL=40.0
-CREAM=(250,246,232); DARK=(12,16,20)
 
 # ================================================================ state over time
 def keys(t,table):
@@ -151,12 +151,6 @@ def native(t):
     return mixim(a,b,prog(e,.15,.6)),'dive'
 
 # ================================================================ text: tiny labels, time marker, watermark
-@lru_cache(None)
-def font(s): return ImageFont.truetype(os.path.join(EP1,'ps2p.ttf'),s)
-def shadowed(d,xy,s,f,al,anchor='la',col=CREAM):
-    x,y=xy
-    for dx,dy in ((3,3),(-3,0),(3,0),(0,-3),(0,3)): d.text((x+dx,y+dy),s,font=f,fill=DARK+(int(al*(230 if dx==3 and dy==3 else 170)),),anchor=anchor)
-    d.text((x,y),s,font=f,fill=col+(int(al*255),),anchor=anchor)
 def label(d,t,t0,t1,lines,x,y,target=None,size=24,col=CREAM,plate=False):
     """(x,y) centre of the first line, in art pixels; target is where the leader line ends"""
     if not t0<=t<t1: return
@@ -179,62 +173,43 @@ def label(d,t,t0,t1,lines,x,y,target=None,size=24,col=CREAM,plate=False):
     for i,s in enumerate(lines):
         m=max(0,min(len(s),n)); n-=len(s)
         if m: shadowed(d,(X-f.getlength(s)/2,Y+i*lh),s[:m],f,al,anchor='lm',col=col)
-def marker(d,t,t0,t1,kind,s):
-    if not t0<=t<t1: return
-    x,y=60,286
-    tri=lambda x,dirn: d.polygon([(x,y-13),(x+20*dirn,y),(x,y+13)],fill=CREAM+(255,),outline=DARK+(255,))
-    if kind=='play': tri(x,1); tx=x+38
-    elif kind=='fast': tri(x,1); tri(x+20,1); tx=x+58
-    else: tri(x+20,-1); tri(x+40,-1); tx=x+58
-    shadowed(d,(tx,y+1),s,font(24),1.,anchor='lm')
+def marker(ov,t,t0,t1,kind,s):
+    if t0<=t<t1: merek.time_marker(ov,kind,s)
 
-def overlay(t,d):
+def overlay(t,ov,d):
     cy=keys(t,CAM); warp=I.Warp(I.muscle_edges(contraction(t),t))
     def at(x,y): return to_screen(t,warp.p(x,y,cy))
     GAS_T,REM_T=(255,184,122),(134,234,222)
     label(d,t,1.85,3.25,['KRAM!'],72,226,(150,296),size=32)
-    label(d,t,4.5,5.95,['OTOT BETIS'],180,126,at(180,414))
-    marker(d,t,6.0,7.6,'rew','MUNDUR')
-    marker(d,t,7.6,15.8,'play','SAAT SEGAR')
-    marker(d,t,15.8,21.2,'fast','MAKIN LELAH')
-    marker(d,t,30.0,34.6,'play','PELAN')
+    label(d,t,4.5,5.95,['OTOT BETIS'],250,116,at(180,414))
+    marker(ov,t,6.0,7.6,'<<','MUNDUR')
+    marker(ov,t,7.6,15.8,'>','SAAT SEGAR')
+    marker(ov,t,15.8,21.2,'>>','MAKIN LELAH')
+    marker(ov,t,30.0,34.6,'>','PELAN')
     # the two sensors
-    label(d,t,8.2,11.5,['SPINDEL OTOT','= GAS'],98,122,at(100,494),col=GAS_T)
-    label(d,t,9.6,11.5,['ORGAN GOLGI','= REM'],258,138,at(322,484),col=REM_T)
+    label(d,t,8.2,11.5,['SPINDEL OTOT','= GAS'],98,150,at(100,494),col=GAS_T,plate=True)
+    label(d,t,9.6,11.5,['ORGAN GOLGI','= REM'],246,150,at(322,484),col=REM_T,plate=True)
     # spinal cord
-    label(d,t,13.2,15.7,['SUMSUM TULANG','BELAKANG'],180,112,at(100,I.CY-70),plate=True)
-    label(d,t,14.1,15.7,['SARAF PENGGERAK'],238,456,at(I.SOMA[0],I.SOMA[1]+14),plate=True)
-    label(d,t,13.6,19.8,['(TEORI NEUROMUSKULAR)'],180,486,None,size=16,plate=True)
-    label(d,t,16.6,19.8,['GAS NAIK'],82,132,at(150,I.CY-48),col=GAS_T,plate=True)
-    label(d,t,17.8,19.8,['REM MELEMAH'],106,458,at(I.INTER[0],I.INTER[1]+8),col=REM_T,plate=True)
-    label(d,t,23.2,25.3,['KRAM'],180,118,at(180,414),size=32)
+    label(d,t,13.2,15.7,['SUMSUM TULANG','BELAKANG'],180,152,at(100,I.CY-70),plate=True)
+    label(d,t,14.1,15.7,['SARAF PENGGERAK'],230,386,at(I.SOMA[0],I.SOMA[1]+14),plate=True)
+    label(d,t,13.6,19.8,['(TEORI NEUROMUSKULAR)'],180,408,None,size=16,plate=True)
+    label(d,t,16.6,19.8,['GAS NAIK'],82,150,at(150,I.CY-48),col=GAS_T,plate=True)
+    label(d,t,17.8,19.8,['REM MELEMAH'],106,386,at(I.INTER[0],I.INTER[1]+8),col=REM_T,plate=True)
+    label(d,t,23.2,25.3,['KRAM'],250,116,at(180,414),size=32)
     # blood vessel: fluids and salt are still flowing
     if 26.6<=t<28.9:
         for name,cells,aim,x,col in (('AIR',I.WATER,140,92,(166,224,252)),('GARAM',I.SALT,232,268,CREAM)):
             x0,y0,v=min(cells,key=lambda c: abs(I.flow(c[0],c[2],27.7)-aim))
             label(d,t,26.6,28.9,[name],x,150,at(I.flow(x0,v,t),y0),col=col,plate=True)
-    label(d,t,26.3,28.9,['CAIRAN CUKUP PUN','TETAP BISA KRAM'],180,450,None,size=32,plate=True)
-    label(d,t,30.3,32.4,['REGANGKAN'],180,126,None,size=32)
-    label(d,t,32.6,34.5,['REM AKTIF LAGI'],232,132,at(322,484),col=REM_T)
-    label(d,t,35.7,38.6,['KRAM DISERTAI PUSING','ATAU URINE GELAP?','KE DOKTER.'],180,112,None,size=32,plate=True)
+    label(d,t,26.3,28.9,['CAIRAN CUKUP PUN','TETAP BISA KRAM'],180,388,None,size=32,plate=True)
+    label(d,t,30.3,32.4,['REGANGKAN'],180,154,None,size=32,plate=True)
+    label(d,t,32.6,34.5,['REM AKTIF LAGI'],232,149,at(322,484),col=REM_T)
+    label(d,t,35.7,38.6,['KRAM DISERTAI PUSING','ATAU URINE GELAP?','KE DOKTER.'],180,152,None,size=32,plate=True)
     if 35.9<=t<38.6:
         al=prog(t,35.9,36.3)*(1-prog(t,38.4,38.6))
-        d.rectangle([W//2-262,500,W//2+262,566],fill=DARK+(int(al*200),))
+        d.rectangle([W//2-262,620,W//2+262,686],fill=DARK+(int(al*200),))
         for i,l in enumerate(('SUMBER: SCHWELLNUS 1997 & 2011,','MILLER DKK. 2022')):
-            shadowed(d,(W//2,520+i*28),l,font(16),al,anchor='mm')
-
-@lru_cache(None)
-def mark():
-    L=Image.open(os.path.join(EP1,'logo.png')).convert('RGBA')
-    a=L.split()[3]
-    ink=Image.new('RGBA',L.size,CREAM+(0,)); ink.putalpha(a)
-    sh=Image.new('RGBA',(L.width+6,L.height+6),(0,0,0,0))
-    dk=Image.new('RGBA',L.size,DARK+(0,)); dk.putalpha(a.point(lambda v:int(v*.75)))
-    for off in ((6,6),(0,3),(3,0),(6,3),(3,6)): sh.alpha_composite(dk,off)
-    sh.alpha_composite(ink,(3,3)); return sh
-def watermark(ov,d):
-    m=mark(); ov.alpha_composite(m,(52,1470))
-    shadowed(d,(52+m.width+14,1470+m.height*.62),'@pedagogy.fit',font(24),.95,anchor='lm')
+            shadowed(d,(W//2,640+i*28),l,font(16),al,anchor='mm')
 
 def frame(t):
     img,kind=native(t)
@@ -244,5 +219,5 @@ def frame(t):
             y=rng.randint(0,NH-10); h=rng.randint(1,6); img[y:y+h]=np.roll(img[y:y+h],rng.randint(-9,10),axis=1)
     big=Image.fromarray(img).resize((W,H),Image.NEAREST).convert('RGBA')
     ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
-    overlay(t,d); watermark(ov,d)
+    overlay(t,ov,d); merek.mark(ov)
     return Image.alpha_composite(big,ov).convert('RGB')

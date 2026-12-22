@@ -6,9 +6,9 @@ Short edukasi olahraga bergaya pixel art. 40,5 detik, 1080x1920, 30 fps, tanpa n
 - `cover.png`: gambar sampul
 - `thumbnail.png`: thumbnail YouTube (`src/thumb.py`), logo di bawah
 - `src/build.sh`: render ulang dari kode
-- Nama akun: ubah `HANDLE` di `src/px.py`. Logo: `src/logo.png`
+- Logo, nama akun, dan letaknya: `../merek/` (dipakai bersama semua episode)
 
-Zona aman (1080x1920): logo, nama akun, dan teks ada di y 250-1580; teks tidak masuk kolom tombol kanan (x > 930, y > 960) dan tetap utuh di potongan grid 3:4.
+Zona aman (1080x1920): logo, nama akun, dan penanda waktu mengikuti `../merek/README.md`. Teks isi ada di y 416-1530; "+ BENGKAK" dan "+ LEBIH TAHAN" adalah yang paling bawah.
 
 ## Caption
 

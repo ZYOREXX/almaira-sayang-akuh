@@ -9,6 +9,7 @@ Alur: lari lalu betis kram, zoom ke dalam betis, mundur, spindel otot (gas) dan 
 - `kram-olahraga.mp4`: video siap unggah
 - `thumbnail.png`: thumbnail sekaligus sampul, logo di bawah (`src/thumb.py`)
 - `src/build.sh`: render ulang dari kode (`outside.py` lintasan, `inside.py` anatomi, `kram.py` alur dan label, `audio.py` suara)
+- Logo, nama akun, dan letaknya: `../merek/` (dipakai bersama semua episode)
 
 ## Judul
 
@@ -50,4 +51,4 @@ Simpan dulu buat sebelum main, terus tag teman yang langganan kram.
 
 ## Zona aman (1080x1920)
 
-Logo, nama akun, penanda waktu, dan label ada di y 250-1580, dan tidak ada teks di kolom tombol kanan (x > 930, y > 960).
+Logo, nama akun, dan penanda waktu mengikuti `../merek/README.md`. Semua label ada di y 288-1248, di atas area judul dan nama channel.

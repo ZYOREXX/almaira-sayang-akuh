@@ -14,10 +14,5 @@ rect(im,0,0,W,128,BASE); rect(im,0,128,W,131,(255,214,60))
 text(im,135,60,'TURUN TANGGA',(255,255,255),'ps2p',16,1,'c',OUT,2)
 text(im,135,83,'JADI HOROR?!',(255,214,60),'ps2p',16,1,'c',OUT,2)
 rect(im,62,105,208,121,RED[2]); text(im,135,109,'HABIS LEG DAY',(255,255,255),'ps2p',8,1,'c',None)
-# blok merek di bawah
-a,b,c,d=117,372,152,403
-rect(im,a-2,b-1,c+2,d+1,OUT); rect(im,a-1,b-2,c+1,d+2,OUT); rect(im,a,b,c,d,(255,255,255))
-rect(im,80,409,190,423,BASE); text(im,135,412,HANDLE,(255,255,255),'ps2p',8,1,'c',None)
-I=Image.fromarray(im).resize((1080,1920),0)
-L=Image.open(f'{HERE}/logo.png'); I.paste(L,((a+c)*2-L.width//2,(b+d)*2-L.height//2),L)
-I.save(f'{HERE}/../thumbnail.png',optimize=True)
+I=Image.fromarray(im).resize((1080,1920),0).convert('RGBA'); ov=Image.new('RGBA',I.size,(0,0,0,0)); merek.thumb_mark(ov)
+Image.alpha_composite(I,ov).convert('RGB').save(f'{HERE}/../thumbnail.png',optimize=True)

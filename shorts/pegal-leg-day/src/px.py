@@ -93,7 +93,7 @@ def pline(im,P,c,w=1):
 def poly(im,P,c):
     I=Image.new('1',(im.shape[1],im.shape[0])); ImageDraw.Draw(I).polygon([(float(a),float(b)) for a,b in P],fill=1); im[np.array(I)]=c
 @lru_cache(None)
-def font(n,s): return ImageFont.truetype(f'{HERE}/{n}.ttf',s)
+def font(n,s): return ImageFont.truetype(f'{HERE}/../../merek/{n}.ttf',s)
 @lru_cache(None)
 def tmask(s,n,size):
     f=font(n,size); b=f.getbbox(s); I=Image.new('1',(b[2]+2,size+4)); d=ImageDraw.Draw(I); d.fontmode='1'; d.text((0,0),s,font=f,fill=1)
@@ -135,21 +135,8 @@ def spark(im,x,y,r,c,c2=(255,255,255),n=8,rot=0.,inner=.45,ol=OUT):
     P=lambda R:[(x+math.cos(rot+i*math.pi/n)*(R if i%2==0 else R*inner),y+math.sin(rot+i*math.pi/n)*(R if i%2==0 else R*inner)) for i in range(2*n)]
     if ol is not None: poly(im,P(r+2.5),ol)
     poly(im,P(r),c); poly(im,P(r*.6),c2)
-HANDLE='@pedagogy.fit'
-CHIP=(16,66,51,97)           # logo chip, native px; logo.png is overlaid at 1:1 after upscaling
 HUD=[None]
-def timelab(im,sym,s): HUD[0]=(sym,s)   # drawn last by hud(), so zooms/shakes never touch it
-def hud(im):
-    """brand block + time label, inside the UI-safe zone (y>=264 px, x>=64 px of 1080x1920)"""
-    a,b,c,d=CHIP; rect(im,a-1,b,c+1,d,OUT); rect(im,a,b-1,c,d+1,OUT); rect(im,a+1,b+1,c-1,d-1,(255,255,255)); rect(im,a,b+2,a+1,d-2,(255,255,255)); rect(im,c-1,b+2,c,d-2,(255,255,255))
-    text(im,56,85,HANDLE,(255,255,255),'ps2p')
-    if not HUD[0]: return
-    sym,s=HUD[0]; x,y=56,69; n={'>':1,'>>':2,'<<':2}[sym]
-    for o,col in ((1,OUT),(0,(255,214,60))):
-        for i in range(n):
-            for j in range(9):
-                w=5-abs(j-4); xs=x+i*7+(0 if sym[0]=='>' else 6-w); rect(im,xs-o,y+j-o,xs+w+1+o,y+j+1+o,col)
-    text(im,x+n*7+4,y+1,s,(255,214,60),'ps2p')
+def timelab(im,sym,s): HUD[0]=(sym,s)   # digambar paling akhir oleh brand() di scenes.py, jadi zoom/getaran tidak ikut menggesernya
 def shift(im,k):
     o=im.copy(); o[k:]=im[:-k]; o[:k]=im[:1]; return o
 def label(im,s,tx,ty,px_,py,t,t0,t1=99,col=(255,255,255),lc=None):

@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Butuh: python3 (numpy, scipy, pillow), ffmpeg, font Inter (apt: fonts-inter).
-# Rig karakter dan logo diambil dari ../../pegal-leg-day/src
+# Butuh: python3 (numpy, scipy, pillow) dan ffmpeg. Logo, font, dan letak merek dari ../../merek
 set -euo pipefail
 cd "$(dirname "$0")"; export PYTHONDONTWRITEBYTECODE=1; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 python3 render.py full "$T/v.mp4" & P=$!

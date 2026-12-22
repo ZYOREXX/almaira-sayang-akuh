@@ -16,7 +16,5 @@ big.paste(crop,(cx-r*K,cy-r*K),m)
 ov=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(ov)
 for i,(s,col) in enumerate((('KRAM BUKAN CUMA',CREAM),('KURANG MINUM',(255,142,72)))):
     shadowed(d,(W//2,346+i*104),s,font(64),1.,anchor='mm',col=col)
-d.rectangle([296,1500,784,1662],fill=DARK+(232,))
-mk=mark(); ov.alpha_composite(mk,(320,1528))
-shadowed(d,(320+mk.width+22,1581),'@pedagogy.fit',font(24),1.,anchor='lm')
+merek.thumb_mark(ov)
 Image.alpha_composite(big,ov).convert('RGB').save(sys.argv[1] if len(sys.argv)>1 else os.path.join(SRC,'..','thumbnail.png'),optimize=True)
