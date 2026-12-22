@@ -5,6 +5,9 @@ Short edukasi olahraga bergaya pixel art. 40,5 detik, 1080x1920, 30 fps, tanpa n
 - `pegal-leg-day.mp4`: video siap unggah
 - `cover.png`: gambar sampul
 - `src/build.sh`: render ulang dari kode
+- Nama akun: ubah `HANDLE` di `src/px.py`. Logo: `src/logo.png`
+
+Zona aman (1080x1920): logo, nama akun, dan teks ada di y 250-1580; teks tidak masuk kolom tombol kanan (x > 930, y > 960) dan tetap utuh di potongan grid 3:4.
 
 ## Caption
 
@@ -18,7 +21,7 @@ Kabar baiknya, otot beradaptasi. Latihan serupa berikutnya biasanya tidak sepega
 
 Kalau nyerinya tajam, bengkaknya parah, atau urine berwarna gelap seperti teh, jangan ditunggu. Segera ke dokter.
 
-Tag teman yang jalannya masih kayak robot habis leg day 🤖
+Ikuti @pedagogy.fit untuk bahasan olahraga lainnya. Tag teman yang jalannya masih kayak robot habis leg day 🤖
 
 #legday #DOMS #pegalotot #edukasiolahraga #sportscience #fisiologiolahraga #pixelart #8bit
 

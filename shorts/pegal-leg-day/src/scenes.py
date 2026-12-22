@@ -1,5 +1,6 @@
 from actors import *
 BASE=(12,16,24)
+_L=Image.open(f'{HERE}/logo.png'); LOGO_XY=((CHIP[0]+CHIP[2])*2-_L.width//2,(CHIP[1]+CHIP[3])*2-_L.height//2)
 # ================================================================ static art
 @lru_cache(None)
 def house(night=False):
@@ -51,7 +52,7 @@ def gym():
         rect(im,0,y,W,y+1,(35,40,66))
         for x in range((y//20%2)*22,W,44): rect(im,x,y,x+1,y+20,(35,40,66))
     # neon sign
-    rrect(im,30,86,240,128,NAVY)
+    rrect(im,30,106,240,144,NAVY)
     # rack
     for y in (232,268): rrect(im,150,y,268,y+6,GREY)
     for x in (156,262): rrect(im,x,216,x+5,330,GREY)
@@ -59,8 +60,8 @@ def gym():
         for i,x in enumerate(range(170,262,30)):
             c=[RED,TEAL,YEL][(i+y)%3]; rect(im,x-3,y-8,x+12,y-5,GREY[2]); rrect(im,x-8,y-14,x-2,y,c); rrect(im,x+10,y-14,x+16,y,c)
     # poster
-    rrect(im,14,176,64,246,ramp('8a5a1a','c98a2a','f4c04a','ffe08a')); 
-    for i,s in enumerate(('JANGAN','SKIP','KAKI')): text(im,39,186+i*13,s,OUT,'ps2p',8,1,'c',ol=None)
+    rrect(im,14,180,64,250,ramp('8a5a1a','c98a2a','f4c04a','ffe08a')); 
+    for i,s in enumerate(('JANGAN','SKIP','KAKI')): text(im,39,190+i*13,s,OUT,'ps2p',8,1,'c',ol=None)
     f=vgrad(['4c3a4e','43324a','38293f'],330,H); im[330:]=f[330:]; rect(im,0,328,W,331,OUT); rect(im,0,331,W,334,(110,86,108))
     rg=np.random.RandomState(3)
     for _ in range(420): x,y=rg.randint(0,W),rg.randint(336,H); im[y,x]=[(120,96,120),(38,170,180),(90,66,92)][rg.randint(3)]
@@ -173,7 +174,7 @@ def S_stairs(t):
         if int(t*12)%2: 
             for a in (-1,1): pline(im,[(k[0]+a*13,k[1]-5),(k[0]+a*15,k[1]),(k[0]+a*13,k[1]+5)],(255,255,255))
     krek(im,132,236,t,1.5)
-    timelab(im,'>','H+1 LEG DAY'); big(im,64,['TURUN TANGGA','JADI HOROR?!'],t,-.3,[(255,255,255),(255,214,60)]) if t<3.6 else 0
+    im=shift(im,36); timelab(im,'>','H+1 LEG DAY'); big(im,107,['TURUN TANGGA','JADI HOROR?!'],t,-.3,[(255,255,255),(255,214,60)]) if t<3.6 else 0
     return im
 def vhs(im,t,k=1.):
     o=im.copy(); rg=np.random.RandomState(int(t*30))
@@ -184,13 +185,13 @@ def vhs(im,t,k=1.):
 def S_rew(t):
     """1.0s"""
     im=S_stairs(max(0,2.6-t*5.2)) if t<.5 else S_gym(max(0,2.2-(t-.5)*4),True)
-    im=vhs(im,t); rect(im,0,38,W,62,BASE); timelab(im,'<<','MUNDUR 1 HARI'); return im
+    im=vhs(im,t); rect(im,0,60,W,102,BASE); timelab(im,'<<','MUNDUR 1 HARI'); return im
 def depth(t):
     """squat depth 0..1; rep = 2 beats"""
     a=(t/1.5)%1; return ease(a/.58) if a<.58 else 1-ease((a-.58)/.36)
 def S_gym(t,bare=False):
     """4.0s, 2 reps then iris to thigh"""
-    im=gym().copy(); on=int(t*6)%7!=0; text(im,135,101,'LEG DAY!!!',(255,110,170) if on else (110,60,96),'ps2p',16,1,'c',(90,24,66) if on else OUT)
+    im=gym().copy(); on=int(t*6)%7!=0; text(im,135,118,'LEG DAY!!!',(255,110,170) if on else (110,60,96),'ps2p',16,1,'c',(90,24,66) if on else OUT)
     d=depth(t); down=(t/1.5)%1<.58; hip=(118-d*28,308+d*28); lean=.12+d*.62
     sh=(hip[0]+math.sin(lean)*40,hip[1]-math.cos(lean)*40); bar=(sh[0]-15,sh[1]+1)
     ball(im,124,386,54,ramp('2a1e30','2a1e30','2a1e30','2a1e30'),ol=None,ry=7)
@@ -204,7 +205,7 @@ def S_gym(t,bare=False):
     if not bare:
         timelab(im,'>','KEMARIN')
         if t<3.05:
-            c=(255,214,60) if down else (150,160,190); y=150; text(im,135,y,'FASE TURUN' if down else 'NAIK LAGI...',c,'ps2p',8,1,'c')
+            c=(255,214,60) if down else (150,160,190); y=157; text(im,135,y,'FASE TURUN' if down else 'NAIK LAGI...',c,'ps2p',8,1,'c')
             if down: 
                 for k in range(3):
                     yy=260+((t*46+k*16)%48); pline(im,[(212,yy),(218,yy+6),(224,yy)],c,2)
@@ -222,7 +223,7 @@ def S_tissue(t):
     vy=378-c
     if -30<vy<H: vessel(im,vy,18,t,34)
     ny=352-c; nerve(im,[(x,ny+7*math.sin(x*.05)) for x in range(-6,280,12)],YEL,2,t*.7)
-    timelab(im,'>','PELAN'); label(im,'KULIT',200,266-c+0 if 266-c>70 else 70,150,300-c,t,.15,.95)
+    timelab(im,'>','PELAN'); label(im,'KULIT',200,max(108,266-c),150,300-c,t,.15,.95)
     label(im,'SERAT OTOT',196,170,150,y+60,t,1.15,3,(255,214,60))
     z=prog(t,2.05,2.5)
     if z>0: 
@@ -264,23 +265,23 @@ def S_sarco(t):
     d=[0,1][0]; a=depth(t+0.0) if t<1.5 else ease(prog(t,1.6,2.35)); lim=1.18 if t>=1.5 else .8
     half=72+a*40*lim; pop=eout(prog(t,2.4,2.62)); 
     md='ok' if a<.35 else 'scared'
-    sarco(im,150,min(half,112),t,0,1,md); sarco(im,248,half if pop<=0 else 119,t,pop,2,md if a<.8 else 'pain'); sarco(im,346,min(half,112),t,0,3,md)
+    sarco(im,166,min(half,112),t,0,1,md); sarco(im,252,half if pop<=0 else 119,t,pop,2,md if a<.8 else 'pain'); sarco(im,338,min(half,112),t,0,3,md)
     timelab(im,'>','SUPER PELAN')
     if t<1.5: 
-        label(im,'MIOSIN',135,196,135,240,t,.15,1.5,(255,154,216)); label(im,'AKTIN',222,300,200,269,t,.35,1.5,(123,232,216))
-        text(im,135,82,'OTOT = TARIK TAMBANG',(255,255,255),'ps2p',8,1,'c') if t>.1 else 0
-    elif t<2.4: text(im,135,76,'DITARIK SAMBIL',(255,255,255),'ps2p',8,1,'c'); text(im,135,90,'TETAP MENAHAN!',(255,214,60),'ps2p',8,1,'c')
+        label(im,'MIOSIN',135,207,135,243,t,.15,1.5,(255,154,216)); label(im,'AKTIN',222,297,200,273,t,.35,1.5,(123,232,216))
+        text(im,135,106,'OTOT = TARIK TAMBANG',(255,255,255),'ps2p',8,1,'c') if t>.1 else 0
+    elif t<2.4: text(im,135,103,'DITARIK SAMBIL',(255,255,255),'ps2p',8,1,'c'); text(im,135,115,'TETAP MENAHAN!',(255,214,60),'ps2p',8,1,'c')
     else:
-        krek(im,135,200,t,2.4,'PLOP!'); text(im,135,76,'BEBERAPA SARKOMER',(255,255,255),'ps2p',8,1,'c'); text(im,135,90,'KETARIK BERLEBIHAN',(255,127,116),'ps2p',8,1,'c')
+        krek(im,135,212,t,2.4,'PLOP!'); text(im,135,103,'BEBERAPA SARKOMER',(255,255,255),'ps2p',8,1,'c'); text(im,135,115,'KETARIK BERLEBIHAN',(255,127,116),'ps2p',8,1,'c')
         rg=np.random.RandomState(4)
         for k in range(16):
-            q=t-2.4; an=rg.uniform(0,6.28); v=rg.uniform(40,150); x,y=135+math.cos(an)*v*q,248+math.sin(an)*v*q+90*q*q; 
+            q=t-2.4; an=rg.uniform(0,6.28); v=rg.uniform(40,150); x,y=135+math.cos(an)*v*q,252+math.sin(an)*v*q+90*q*q; 
             if q<1.1: ball(im,x,y,2.4,[TEAL,YEL,PINK][k%3])
     return im
 def S_lab(t):
     """4.5s lactate suspect line-up"""
     im=vgrad(['20303c','2a3e4a','334a56']); 
-    for i,y in enumerate(range(110,390,28)): rect(im,0,y,W,y+1,(70,98,108)); text(im,8,y-9,str(180-i*10),(110,144,150),'ps2p',8,1,'l',None); text(im,W-8,y-9,str(180-i*10),(110,144,150),'ps2p',8,1,'r',None)
+    for i,y in enumerate(range(166,390,28)): rect(im,0,y,W,y+1,(70,98,108)); text(im,8,y-9,str(160-i*10),(110,144,150),'ps2p',8,1,'l',None); text(im,W-8,y-9,str(160-i*10),(110,144,150),'ps2p',8,1,'r',None)
     rect(im,0,392,W,H,(24,32,42)); rect(im,0,390,W,393,(90,118,126))
     # lamp cone
     if t<2.1:
@@ -295,13 +296,13 @@ def S_lab(t):
         if out>0 or t>2.9: rrect(im,sx-13,ly+22,sx+13,ly+44,ramp('5a3418','7a4a22','a8692f','d29650')); rect(im,sx-5,ly+17,sx+6,ly+20,OUT); rect(im,sx-2,ly+22,sx+3,ly+44,YEL[2])
         ax=lx-52; caps(im,[((lx-42,ly+6),(ax-6,ly-14+7*math.sin(t*16)),4,4)],GREEN) if t>2.9 else 0
     timelab(im,'>>','BEBERAPA MENIT')
-    if t<2.05: big(im,72,['TERSANGKA:','ASAM LAKTAT?'],t,.05,[(255,255,255),(200,255,134)])
+    if t<2.05: big(im,107,['TERSANGKA:','ASAM LAKTAT?'],t,.05,[(255,255,255),(200,255,134)])
     if .5<t<.62 or 1.2<t<1.3: im=np.minimum(255,im.astype(int)+110).astype(np.uint8)
     if t>=2.05:
-        text(im,135,72,'LARI TURUNAN: LAKTAT NORMAL,',(255,255,255),'ps2p',8,1,'c'); text(im,135,85,'BESOKNYA TETAP PEGAL!',(255,214,60),'ps2p',8,1,'c'); text(im,135,99,'(SCHWANE DKK., 1983)',(150,176,184),'ps2p',8,1,'c')
+        text(im,135,104,'LARI TURUNAN: LAKTAT NORMAL,',(255,255,255),'ps2p',8,1,'c'); text(im,135,117,'BESOKNYA TETAP PEGAL!',(255,214,60),'ps2p',8,1,'c'); text(im,135,130,'(SCHWANE DKK., 1983)',(150,176,184),'ps2p',8,1,'c')
         p=prog(t,2.05,2.17); k=lerp(2.6,1,p)
         if out<=0: 
-            I=np.zeros((60,230,3),np.uint8); I[:]=(1,2,3); rect(I,4,10,226,50,(220,48,60)); rect(I,8,14,222,46,(1,2,3)); m=tmask('BUKAN PELAKU!','ps2p',16); stamp(I,m,115-m.shape[1]/2,23,(220,48,60)); an=-.16; Y0=212; u=((XX-135)*math.cos(an)+(YY-Y0)*math.sin(an))/k+115; v=(-(XX-135)*math.sin(an)+(YY-Y0)*math.cos(an))/k+30; ok=(u>=0)&(u<230)&(v>=0)&(v<60); C=I[np.clip(v,0,59).astype(int),np.clip(u,0,229).astype(int)]; hit=ok&(C[:,:,0]==220); big_=ok&(v>8)&(v<52)&(u>2)&(u<228); im[big_]=(im[big_]*.25+np.array((250,240,226))*.75).astype(np.uint8); im[hit]=(220,48,60)
+            I=np.zeros((60,230,3),np.uint8); I[:]=(1,2,3); rect(I,4,10,226,50,(220,48,60)); rect(I,8,14,222,46,(1,2,3)); m=tmask('BUKAN PELAKU!','ps2p',16); stamp(I,m,115-m.shape[1]/2,23,(220,48,60)); an=-.16; Y0=216; u=((XX-135)*math.cos(an)+(YY-Y0)*math.sin(an))/k+115; v=(-(XX-135)*math.sin(an)+(YY-Y0)*math.cos(an))/k+30; ok=(u>=0)&(u<230)&(v>=0)&(v<60); C=I[np.clip(v,0,59).astype(int),np.clip(u,0,229).astype(int)]; hit=ok&(C[:,:,0]==220); big_=ok&(v>8)&(v<52)&(u>2)&(u<228); im[big_]=(im[big_]*.25+np.array((250,240,226))*.75).astype(np.uint8); im[hit]=(220,48,60)
     return im
 def tearbg(t,sw=0.,tears=None,seed=2,wave=.8):
     im=new((74,22,46)); hs=[40]*7; y=128; 
@@ -322,8 +323,8 @@ TE={2:(130,34,0),3:(142,58,0),4:(128,40,0)}
 def S_clean(t):
     """5.0s hours: neutrophils + macrophages + swelling"""
     sw=ease(prog(t,.8,4.2)); im=tearbg(t,sw,TE); eat=prog(t,2.3,4.6); crumbs(im,t,eat)
-    vy=78; vessel(im,vy,34,t,56)
-    red=.12*(math.sin(t*9)>0)*(t<2.4); dith(im,np.where(YY>120,red,0),(255,60,70))
+    vy=116; vessel(im,vy,34,t,56)
+    red=.12*(math.sin(t*9)>0)*(t<2.4); dith(im,np.where(YY>150,red,0),(255,60,70))
     for i in range(7):
         t0=.25+i*.2; q=t-t0
         if q<0: continue
@@ -339,9 +340,9 @@ def S_clean(t):
             macro(im,x,y,25,t,i,dr)
             if int(t*6+i)%3==0: text(im,x+(28 if dr==0 else -28),y-26,'NYAM',(255,210,122),'ps2p',8,1,'c')
     timelab(im,'>>','BEBERAPA JAM')
-    if t<2: text(im,135,62,'NEUTROFIL: UNIT DARURAT',(214,205,240),'ps2p',8,1,'c')
-    elif t<5: text(im,135,62,'MAKROFAG: TUKANG BERSIH-BERSIH',(255,210,122),'ps2p',8,1,'c')
-    if t>3.3: big(im,392,['+ BENGKAK'],t,3.3,[(255,176,188)])
+    if t<2: text(im,135,102,'NEUTROFIL: UNIT DARURAT',(214,205,240),'ps2p',8,1,'c')
+    elif t<5: text(im,135,102,'MAKROFAG: TUKANG BERSIH-BERSIH',(255,210,122),'ps2p',8,1,'c')
+    if t>3.3: big(im,366,['+ BENGKAK'],t,3.3,[(255,176,188)])
     return im
 def S_nerve(t):
     """3.5s: chemicals sensitise nerve"""
@@ -356,11 +357,11 @@ def S_nerve(t):
     timelab(im,'>>','HARI 1-3')
     if not al:
         for dx,dy,c in ((0,0,1),(9,5,0),(1,11,0)): ball(im,86+dx+math.sin(t*4),146+dy,4.4,ramp('4a2f86','7a48c0','a873f0','dcc0ff') if c else ramp('8a2a10','d04a1c','ff7a34','ffc890'))
-        label(im,'BRADIKININ + NGF',110,84,88,140,t,.35,3,(220,192,255))
-    if not al: label(im,'SARAF',70,370,122,276,t,.15,3,(255,240,154))
+        label(im,'BRADIKININ + NGF',120,106,88,140,t,.35,3,(220,192,255))
+    if not al: label(im,'SARAF',76,362,122,276,t,.15,3,(255,240,154))
     if al:
-        big(im,70,['SARAF JADI','SUPER PEKA!'],t,2.0,[(255,255,255),(255,127,116)])
         for i in range(3): r=(t*70+i*30)%90+44; m=np.abs(np.hypot(XX-135,YY-240)-r)<1.2; im[m]=(255,120,110)
+        big(im,107,['SARAF JADI','SUPER PEKA!'],t,2.0,[(255,255,255),(255,127,116)])
         im=np.roll(im,int(2*math.sin(t*70)),1)
     return im
 CH=ramp('6b1226','b01f30','e8404a','ff8a7a')
@@ -371,7 +372,7 @@ def chair(im,x,y):
     caps(im,[((x-24,y),(x+24,y),4.6,4.6)],CH)
 def S_chair(t):
     """3.0s: attempts to sit"""
-    im=house().copy(); rect(im,0,378,W,H,(150,96,72)); 
+    im=shift(house(),34); rect(im,0,378,W,H,(150,96,72)); 
     for y in range(378,H,17): rect(im,0,y,W,y+1,(116,68,56))
     for i,y in enumerate(range(378,H,17)): 
         for x in range((i%2)*30,W,60): rect(im,x,y,x+1,y+17,(116,68,56))
@@ -383,11 +384,11 @@ def S_chair(t):
     krek(im,196,322,t,1.75,'ADUH!!',(255,127,116))
     timelab(im,'>>','HARI 1-3')
     # pain meter
-    v=clamp(.35+.35*q+.3*drop); rrect(im,238,150+40,252,330,GREY); rect(im,240,192,250,328,(20,22,30)); top=328-136*v+math.sin(t*30)*1.5; n=np.arange(int(top),328)
-    for y in n: im[max(192,y),240:250]=RED[2] if y<236 else ORNG[2] if y<282 else GREEN[2]
-    text(im,245,180,'PEGAL',(255,255,255),'ps2p',8,1,'c'); 
-    if hit: big(im,68,['PUNCAK PEGAL','HARI KE 1-3'],t,1.75,[(255,255,255),(255,127,116)])
-    else: text(im,135,72,'MISI: DUDUK.',(255,255,255),'ps2p',16,1,'c',OUT,2)
+    v=clamp(.35+.35*q+.3*drop); rrect(im,28,150+48,42,338,GREY); rect(im,30,200,40,336,(20,22,30)); top=336-136*v+math.sin(t*30)*1.5; n=np.arange(int(top),336)
+    for y in n: im[max(200,y),30:40]=RED[2] if y<244 else ORNG[2] if y<290 else GREEN[2]
+    text(im,37,186,'PEGAL',(255,255,255),'ps2p',8,1,'c'); 
+    if hit: big(im,107,['PUNCAK PEGAL','HARI KE 1-3'],t,1.75,[(255,255,255),(255,127,116)])
+    else: text(im,135,107,'MISI: DUDUK.',(255,255,255),'ps2p',16,1,'c',OUT,2)
     if hit and t<2.1: im=np.roll(im,int(5*math.sin(t*80)*(1-prog(t,1.75,2.1))),0)
     return im
 def S_fix(t):
@@ -401,16 +402,16 @@ def S_fix(t):
         for k in range(7): 
             x,y=30+k*36,226+(k*47)%130; r=4+3*math.sin(t*9+k*2); 
             if r>2: spark(im,x,y,r,(255,240,160),n=4,inner=.25,ol=None)
-    vessel(im,78,34,t,40)
-    for i,(x,y,f,ax) in enumerate(((78,226,1,-40),(196,238,-1,310),(66,292,1,-40),(206,300,-1,310),(94,350,1,-40))):
+    vessel(im,116,34,t,40)
+    for i,(x,y,f,ax) in enumerate(((78,226,1,-40),(196,238,-1,310),(66,292,1,-40),(206,300,-1,310),(94,336,1,-40))):
         q=eout(prog(t,.05+i*.12,.7+i*.12)); X=lerp(ax,x,q); hm=(t*2+i*.31)%1; hm=eout(hm*2.4) if hm<.42 else 1-ease((hm-.42)/.58)
         if done: Y=y-abs(math.sin(t*8+i))*9; hm=0
         else: Y=y+2*math.sin(t*6+i)
         satel(im,X,Y,17,t,i,hm if q>.9 or 1 else None,f)
         if not done and q>=1 and (t*2+i*.31)%1<.16+.26 and (t*2+i*.31)%1>.34: spark(im,X+f*36,Y+10,8,(255,214,60),n=6,rot=t*9)
     timelab(im,'>>','BEBERAPA HARI KEMUDIAN')
-    if t<3.1: text(im,135,62,'SEL SATELIT: TIM RENOVASI',(123,232,216),'ps2p',8,1,'c')
-    else: big(im,392,['+ LEBIH TAHAN'],t,3.1,[(255,214,60)])
+    if t<3.1: text(im,135,102,'SEL SATELIT: TIM RENOVASI',(123,232,216),'ps2p',8,1,'c')
+    else: big(im,366,['+ LEBIH TAHAN'],t,3.1,[(255,214,60)])
     return im
 def S_win(t):
     """5.0s: strut down; punchline"""
@@ -436,17 +437,21 @@ def S_win(t):
         q=eout(prog(t,3.0,3.4)); gx,gy=r['hd'][0]+10+q*30,r['hd'][1]-2+q*70+30*q*q
         if q<1: rrect(im,gx-9,gy-2,gx-1,gy+4,NAVY); rrect(im,gx+2,gy-2,gx+9,gy+4,NAVY)
         sweat(im,r['hd'][0],r['hd'][1]-12,t,4,3) if t>3.5 else 0
-    timelab(im,'>>','H+1 LEG DAY BERIKUTNYA')
-    if t<2.7: big(im,64,['OTOT ADAPTASI','PEGAL BERKURANG'],t,.35,[(255,255,255),(200,255,134)],size=16)
-    if .2<t<2.8:
-        for j in range(5): x,y=r['hd'][0]-34+j*17,r['hd'][1]-30-((j*7)%12); q=3+2.5*math.sin(t*10+j*2); spark(im,x,y,q,(255,240,160),n=4,inner=.25,ol=None) if q>1.5 else 0
-    if t>=2.85: bubble(im,196,122,['BRO,','LEG DAY LAGI','YUK BESOK?'],t,2.85,(46,16))
     if t>4.2: krek(im,r['k'][1][0]+30,r['k'][1][1]-4,t,4.25,'KREK')
+    if .2<t<2.8:
+        for j in range(5): x,y=r['hd'][0]-34+j*17,r['hd'][1]-24-((j*7)%12)*.6; q=3+2.5*math.sin(t*10+j*2); spark(im,x,y,q,(255,240,160),n=4,inner=.25,ol=None) if q>1.5 else 0
+    im=shift(im,36); timelab(im,'>>','H+1 LEG DAY BERIKUTNYA')
+    if t<2.7: big(im,107,['OTOT ADAPTASI','PEGAL BERKURANG'],t,.35,[(255,255,255),(200,255,134)],size=16)
+    if t>=2.85: bubble(im,190,132,['BRO,','LEG DAY LAGI','YUK BESOK?'],t,2.85,(46,16))
     return im
 CUTS=[(S_stairs,3.5),(S_rew,1.0),(S_gym,4.0),(S_tissue,2.5),(S_sarco,4.0),(S_lab,4.5),(S_clean,5.0),(S_nerve,3.5),(S_chair,3.0),(S_fix,4.5),(S_win,5.0)]
 def frame(T):
     a=0
     for f,d in CUTS:
-        if T<a+d or f is S_win: return f(min(T-a,d))
+        if T<a+d or f is S_win:
+            HUD[0]=None; im=np.array(f(min(T-a,d))); hud(im); return im
         a+=d
 TOTAL=sum(d for _,d in CUTS)
+def brand(im):
+    """native frame -> 1080x1920 with the logo at 1:1 (used for stills; ffmpeg does the same for video)"""
+    I=Image.fromarray(im).resize((W*4,H*4),0); L=Image.open(f'{HERE}/logo.png'); I.paste(L,LOGO_XY,L); return I

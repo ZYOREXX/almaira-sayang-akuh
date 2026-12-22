@@ -135,18 +135,23 @@ def spark(im,x,y,r,c,c2=(255,255,255),n=8,rot=0.,inner=.45,ol=OUT):
     P=lambda R:[(x+math.cos(rot+i*math.pi/n)*(R if i%2==0 else R*inner),y+math.sin(rot+i*math.pi/n)*(R if i%2==0 else R*inner)) for i in range(2*n)]
     if ol is not None: poly(im,P(r+2.5),ol)
     poly(im,P(r),c); poly(im,P(r*.6),c2)
-def timelab(im,sym,s,t=1.,y=46):
-    x=14; c=(255,255,255)
-    if sym=='<<' : tri=[(-1,0),(-1,8)]
-    n={'>':1,'>>':2,'<<':2}[sym]
-    for col,o in ((OUT,1),(c,0)):
+HANDLE='@pedagogy.fit'
+CHIP=(16,66,51,97)           # logo chip, native px; logo.png is overlaid at 1:1 after upscaling
+HUD=[None]
+def timelab(im,sym,s): HUD[0]=(sym,s)   # drawn last by hud(), so zooms/shakes never touch it
+def hud(im):
+    """brand block + time label, inside the UI-safe zone (y>=264 px, x>=64 px of 1080x1920)"""
+    a,b,c,d=CHIP; rect(im,a-1,b,c+1,d,OUT); rect(im,a,b-1,c,d+1,OUT); rect(im,a+1,b+1,c-1,d-1,(255,255,255)); rect(im,a,b+2,a+1,d-2,(255,255,255)); rect(im,c-1,b+2,c,d-2,(255,255,255))
+    text(im,56,85,HANDLE,(255,255,255),'ps2p')
+    if not HUD[0]: return
+    sym,s=HUD[0]; x,y=56,69; n={'>':1,'>>':2,'<<':2}[sym]
+    for o,col in ((1,OUT),(0,(255,214,60))):
         for i in range(n):
-            bx=x+i*7
             for j in range(9):
-                w=5-abs(j-4)
-                xs=bx if sym[0]=='>' else bx+6-w
-                rect(im,xs-o,y+j-o,xs+w+1+o,y+j+1+o,col) if o else rect(im,xs,y+j,xs+w+1,y+j+1,col)
-    text(im,x+n*7+5,y+1,s,c,'ps2p')
+                w=5-abs(j-4); xs=x+i*7+(0 if sym[0]=='>' else 6-w); rect(im,xs-o,y+j-o,xs+w+1+o,y+j+1+o,col)
+    text(im,x+n*7+4,y+1,s,(255,214,60),'ps2p')
+def shift(im,k):
+    o=im.copy(); o[k:]=im[:-k]; o[:k]=im[:1]; return o
 def label(im,s,tx,ty,px_,py,t,t0,t1=99,col=(255,255,255),lc=None):
     """typed label + leader line, like a lab diagram"""
     if t<t0 or t>t1: return
