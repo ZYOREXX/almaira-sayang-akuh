@@ -36,6 +36,24 @@ Ditambahkan 23 Desember 2026. Gambar acuan: `karakter/lembar-tim2.png`, ekspresi
 
 **Cara pakai:** `import tim; tim.oma(a, mood='kaget', look=(0,0), kedip=False, napas=0.)`. Pilihan `mood`: `biasa`, `senang`, `kaget`, `khas`. Baru ada tampak depan dengan satu pose. Tampak samping atau pose lain ditambahkan di `tim.py` waktu dibutuhkan, dengan warna yang sama.
 
+### Tambahan: Coach Fit dan warga tubuh
+
+Pilihan pemilik akun, 23 Desember 2026 sore (panduan gabungan). Gambar acuan: `karakter/lembar-tambahan.png`, ekspresinya di `karakter/ekspresi-tambahan.png`. Kodenya di `karakter/tambahan.py`, dengan gaya wajah yang sama dengan `tim.py`.
+
+| Tokoh | Perwatakan | Ciri yang tidak boleh berubah | Kapan muncul | Ekspresi andalan |
+|---|---|---|---|---|
+| **Coach Fit** (maskot channel, sama dengan banner YouTube) | Hangat, tegas, langsung ke inti | Rambut hitam jabrik, alis tebal, ikat kepala merah tanpa ekor, kaus putih strip merah `#dc3a44` di dada dan manset merah, celana training merah strip putih, peluit perak yang hanya tergantung | Sekali per video, di bagian payoff, untuk satu fakta inti dan satu tips praktis. Tidak pernah jadi orang yang sakit atau korban mitos | Kedip sebelah mata sambil jempol |
+| **Eri** (sel darah merah) | Ceria, pembawa oksigen | Cakram merah `#d8383e` dengan cekungan | Adegan darah dan oksigen | Senang |
+| **Serat** (serabut otot) | Pekerja keras | Lonjong berlurik merah tua `#c24448`, memendek dan menebal saat tegang (`tegang=0..1`) | Adegan otot, kram, pegal | Sakit saat tegang |
+| **Neu** (sel saraf) | Gampang kaget | Badan kuning `#f4c83a` dengan cabang | Sinyal saraf dan rasa nyeri | Kaget |
+| **Lakta** (laktat) | Merasa difitnah | Tetes hijau `#6cd648` | Mitos laktat dan pegal | Biasa |
+
+- Coach Fit tidak dihitung sebagai tokoh pendamping. Yang niup peluit di dalam cerita tetap Pak Tono; kalau Pak Tono sudah memberi tips di episode itu, Coach Fit tidak muncul, supaya tidak ada dua pelatih.
+- Warga tubuh mengikuti aturan isi badan di bawah: cukup satu per video, ukurannya (`k`) tetap sepanjang video.
+- Raka dan Sari dari panduan lain di hari yang sama tidak dipakai.
+
+**Cara pakai:** `import tambahan as T` (sudah memuat isi `tim.py`), lalu `T.coach(a, mood='khas')` atau `T.eri(a, x, y, k=.6, mood='senang')`. Mood Coach Fit: `biasa`, `senang`, `kaget`, `khas`. Mood warga tubuh: `biasa`, `senang`, `kaget`, `sakit`. Lembarnya dibuat ulang dengan `python3 tambahan.py`.
+
 ### Aturan untuk kedua tim
 
 **Memilih cowok atau cewek**
