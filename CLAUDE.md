@@ -6,6 +6,10 @@ Pilihan pemilik akun. Ikuti untuk setiap video dan thumbnail baru di `shorts/`.
 - **Thumbnail:** logo bersih yang sama di tengah bawah, tanpa kotak. Pakai `merek.thumb_mark()`.
 - Kalau gambar atau teks menabrak watermark, geser gambarnya, bukan logonya.
 - **Gaya video:** pixel art sains seperti @8bit_sciences, bersih, sedikit teks, warna tidak ramai. Semua gambar dibuat sendiri. Contoh acuan: `shorts/kram-olahraga`.
+- **Panduan konten (wajib dibaca sebelum menulis naskah):** `shorts/PANDUAN-KONTEN.md`.
+- **Tokoh tetap:** Jaka, Dinda, Neng, Bimo, dan Oren si kucing. Tentukan tokohnya di awal, ciri dan perwatakannya jangan diubah. Acuan gambar: `shorts/karakter/lembar.png`.
+- **Cerita:** setiap video punya visual hook, pattern interrupt, match cut, retention, pacing, dan payoff yang direncanakan sebelum menggambar.
+- **Teks:** satu kotak teks di layar, paling banyak 2 baris dan 8 kata.
 - **Bahasa:** Indonesia santai, fakta sesuai jurnal, sumber dan DOI dicatat di README episode.
 - **Tagar YouTube:** wajib ada `#short` di setiap caption YouTube.
 - **Unggah:** minta konfirmasi pemilik akun dulu sebelum menerbitkan ke YouTube atau platform lain.

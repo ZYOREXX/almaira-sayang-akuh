@@ -11,7 +11,7 @@ if __name__=='__main__' and sys.argv[1]=='sheet':
     S.save(out)
 elif __name__=='__main__':
     N=int(round(TOTAL*30))
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W3}x{H3}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','23','-tune','animation','-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709',sys.argv[2]],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W3}x{H3}','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','16','-tune','animation','-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709',sys.argv[2]],stdin=subprocess.PIPE)
     with Pool(4) as P:
         for b in P.imap(one,range(N),4): p.stdin.write(b)
     p.stdin.close(); p.wait(); print(N,TOTAL)

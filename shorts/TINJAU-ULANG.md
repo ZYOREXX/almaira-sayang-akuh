@@ -33,6 +33,6 @@ Angka view dibaca dari screenshot yang dikirim pemilik akun pada 23 Desember 202
 1. Cek view terbaru dulu. Yang sudah lewat 100 dicoret dari daftar.
 2. Tanya pemilik akun: dibiarkan, dihapus, atau dibuatkan versi baru.
 3. Jangan unggah ulang file yang sama persis. YouTube memperingatkan hal itu bisa dianggap spam: https://blog.youtube/culture-and-trends/renes-top-five-on-youtube-april-18-2024-edition/
-4. Versi baru berarti pembuka, judul, dan sampulnya beda. Naikkan 1-2 video per hari di jam ramai, jangan sekaligus.
+4. Versi baru berarti pembuka, judul, dan sampulnya beda. Ikuti `PANDUAN-KONTEN.md`. Naikkan 1-2 video per hari di jam ramai, jangan sekaligus.
 
 Batasan alat: video YouTube bisa dihapus lewat Zernio, tetapi permanen. Video TikTok hanya bisa dihapus dari aplikasinya. Zernio menolak konten yang sama persis dalam 24 jam.
