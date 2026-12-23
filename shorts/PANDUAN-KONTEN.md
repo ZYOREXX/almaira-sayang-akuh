@@ -6,15 +6,37 @@ Angka di bagian tampilan dan ritme adalah patokan kerja kita sendiri, bukan hasi
 
 ## 1. Tokoh tetap
 
-Gambar acuan: `karakter/lembar.png` (dibuat ulang dengan `karakter/lembar.py`). Di episode 1-11 ada enam wajah manusia yang beda-beda. Mulai sekarang cukup empat orang dan satu kucing.
+Di episode 1-11 ada enam wajah manusia yang beda-beda. Mulai sekarang tokohnya cuma dari dua tim di bawah. Semua lembar acuan dibuat ulang dengan `karakter/lembar.py`.
+
+### Tim inti (pilihan pertama)
+
+Gambar acuan: `karakter/lembar.png`.
 
 | Tokoh | Perwatakan | Ciri yang tidak boleh berubah | Cocok untuk | Kode gambar |
 |---|---|---|---|---|
 | **Jaka** (cowok utama) | Semangat, agak sok tahu, selalu jadi korban pertama | Ikat kepala merah `#d84a44`, rambut cokelat tua, kaus toska `#389498` bergaris oranye, celana navy, jam tangan | Lari, otot, pegal, kram, cedera | `nyeri-perut-samping/src/pelari.py`, wajah dekat di `ke-mana-lemak/src/tokoh.py` |
 | **Dinda** (cewek utama) | Kompetitif, gampang deg-degan, tapi cepat bangkit | Bandana kuning `#ffd254`, kuncir kuda hitam, jersey biru `#3e66cc` bergaris kuning, sepatu oranye | Lomba, jantung, napas, panas dan keringat, topik khusus perempuan | `jantung-berdebar/src/tokoh.py` |
 | **Neng** (cewek) | Kalem, tidak gampang percaya, bereaksi lewat lirikan | Hijab merah muda `#d4506a` dengan dalaman marun, jaket olahraga biru tua `#3a4e8c` bergaris putih | Mitos makanan dan minuman, puasa, kebiasaan harian | `mitos-air-es/src/tokoh.py` |
-| **Bimo** (cowok) | Pede, kocak, pengin hasil instan | Rambut keriting, kumis tipis, singlet merah bata `#d45a4c`, celana biru | Gym, perut, berat badan, tidur, mitos hasil cepat | `sit-up-sixpack/src/perut.py` |
+| **Bimo** (cowok) | Pede, kocak, pengin hasil instan | Rambut keriting, kumis tipis, singlet merah bata `#d45a4c`, celana biru | Gym, perut, berat badan, mitos hasil cepat | `sit-up-sixpack/src/perut.py` |
 | **Oren** (kucingnya Jaka) | Penasaran, tidak pernah bicara, reaksinya mewakili penonton | Bulu oranye belang `#e07c28`, mata hijau, dada dan ujung kaki putih | Numpang lewat di episode mana pun, atau jadi pemandu | `otot-kedutan/src/oren.py` |
+
+### Tim pendukung
+
+Ditambahkan 23 Desember 2026. Gambar acuan: `karakter/lembar-tim2.png`, ekspresinya di `karakter/ekspresi-tim2.png`. Semua kodenya di `karakter/tim.py`.
+
+| Tokoh | Perwatakan | Ciri yang tidak boleh berubah | Cocok untuk | Ekspresi andalan |
+|---|---|---|---|---|
+| **Pak Tono** (cowok, 50-an, guru olahraga) | Tegas tapi sabar, suka niup peluit kalau ada yang salah | Topi krem berlidah hijau, kumis abu tebal, polo hijau `#22744e` berkerah putih, peluit kuning, stopwatch | Pemanasan, teknik gerak, aturan aman, olahraga di sekolah | Niup peluit |
+| **Oma Wati** (cewek, 70-an) | Jahil, lebih bugar dari cucunya | Sanggul abu, kacamata bulat merah, jaket ungu `#7c4cb4`, handuk putih di leher, dumbel kecil toska | Lansia, tulang, keseimbangan, sendi, jalan kaki | Senyum miring |
+| **Maya** (cewek, atlet angkat besi) | Pede, sedikit bicara, langsung kasih contoh | Rambut keriting dicepol tinggi, bandana hijau limau `#c4e240`, atasan hitam, sabuk angkat cokelat | Latihan beban, mitos cewek jadi kekar, protein, istirahat otot | Alis naik, senyum miring |
+| **Gilang** (cowok, anak kos) | Mager, banyak alasan, tapi gampang penasaran | Poni berantakan dengan satu helai naik, kacamata kotak, hoodie abu `#7c88a0`, headphone di leher, ponsel | Kebanyakan duduk, leher dan punggung, layar, begadang, tidur | Mata setengah merem |
+| **Kiki** (cewek, 8 tahun) | Kebanyakan tanya, tidak bisa diam | Kuncir dua beriket merah, gigi depan ompong, plester di pipi, kaus putih berlengan merah `#d83c44`, bola | Olahraga anak, tumbuh tinggi, main di luar, pertanyaan polos | Kedip sebelah mata |
+
+**Kapan pakai tim pendukung:** kalau umur, pekerjaan, atau kebiasaannya memang inti cerita. Topik umum tetap dipegang tim inti, supaya penonton hafal wajahnya. Kalau topiknya anak atau lansia, sumbernya juga harus studi pada anak atau lansia.
+
+**Cara pakai:** `import tim; tim.oma(a, mood='kaget', look=(0,0), kedip=False, napas=0.)`. Pilihan `mood`: `biasa`, `senang`, `kaget`, `khas`. Baru ada tampak depan dengan satu pose. Tampak samping atau pose lain ditambahkan di `tim.py` waktu dibutuhkan, dengan warna yang sama.
+
+### Aturan untuk kedua tim
 
 **Memilih cowok atau cewek**
 
@@ -30,8 +52,9 @@ Gambar acuan: `karakter/lembar.png` (dibuat ulang dengan `karakter/lembar.py`). 
 - Baju, rambut, dan warna kulit tetap. Yang boleh ganti cuma ekspresi, pose, dan benda yang dipegang. Kostum khusus (misalnya Oren jadi dokter) harus ada alasannya di cerita.
 - Gaya wajah mengikuti episode 7-11: mata bulat besar, garis tepi tegas. Wajah Jaka di episode 3-4 masih lebih realistis, jadi digambar ulang dengan gaya ini waktu dia muncul lagi. Badan dan cara larinya tetap.
 - Yang ditertawakan kebiasaan atau mitosnya, bukan bentuk badan orangnya.
-- Mas Melek (episode 6) dan Rara (episode 9) tidak dipakai lagi. Kalau episodenya dibuat ulang, gantinya Bimo dan Dinda.
+- Mas Melek (episode 6) dan Rara (episode 9) tidak dipakai lagi. Kalau episodenya dibuat ulang, gantinya Gilang dan Dinda.
 - Kepala dan badan diambil dari kode yang sudah ada, jangan digambar dari nol.
+- Bahu dan lengan harus menyatu dengan badan, tidak kelihatan seperti potongan yang ditempel. Pakai `tim.lengan()`.
 
 ## 2. Tampilan bersih dan tajam
 
@@ -72,7 +95,7 @@ Loop         : (frame akhir nyambung ke awal lewat apa)
 
 ## 5. Cek sebelum minta izin unggah
 
-1. Tokohnya sama dengan `karakter/lembar.png`: rambut, baju, warna.
+1. Tokohnya sama dengan lembar acuan timnya: rambut, baju, warna.
 2. Tidak ada adegan dengan lebih dari satu kotak teks, dan tidak ada teks lebih dari 8 kata.
 3. Hook kebaca tanpa suara dan tanpa teks.
 4. Ada pergantian tiap 5-8 detik, minimal 2 match cut, dan payoff yang menjawab hook.
