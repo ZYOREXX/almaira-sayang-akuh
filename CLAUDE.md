@@ -9,5 +9,6 @@ Pilihan pemilik akun. Ikuti untuk setiap video dan thumbnail baru di `shorts/`.
 - **Bahasa:** Indonesia santai, fakta sesuai jurnal, sumber dan DOI dicatat di README episode.
 - **Tagar YouTube:** wajib ada `#short` di setiap caption YouTube.
 - **Unggah:** minta konfirmasi pemilik akun dulu sebelum menerbitkan ke YouTube atau platform lain.
+- **Video yang ditandai:** daftar video sepi yang menunggu keputusan pemilik akun ada di `shorts/TINJAU-ULANG.md`.
 
 Detail letak dan ukuran: `shorts/merek/README.md`.
